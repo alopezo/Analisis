@@ -1,0 +1,347 @@
+[
+  {
+    "caso": "alergia-positiva.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "dosis-baja.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "dosis-maxima.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "dosis-minima.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "dosis-positiva.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-01.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-02.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-03.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-04.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-05.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-06.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-07.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-08.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-09.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-10.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-11.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-12.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-13.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-14.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-15.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-16.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-17.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-18.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-19.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "excel-20.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "interaccion-inversa.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "interaccion-positiva.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "multiples-alertas.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento",
+      "dosis-medicamento",
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento",
+      "dosis-medicamento",
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "negativo.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  }
+]

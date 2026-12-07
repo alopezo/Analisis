@@ -1,0 +1,76 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "medicamentos",
+  "url": "https://example.org/ccg/CodeSystem/medicamentos",
+  "version": "0.2.4",
+  "name": "MedicamentosLocales",
+  "title": "Codigos locales: medicamentos",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-07",
+  "publisher": "CCG IHE - prototipo didactico",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Codigos locales: medicamentos</p><p>Version 0.2.4. Borrador didactico; datos ficticios.</p></div>"
+  },
+  "content": "complete",
+  "caseSensitive": true,
+  "concept": [
+    {
+      "code": "amoxicilina",
+      "display": "Amoxicilina"
+    },
+    {
+      "code": "ampicilina",
+      "display": "Ampicilina"
+    },
+    {
+      "code": "trimetoprima-sulfametoxazol",
+      "display": "Trimetoprima Sulfametoxazol"
+    },
+    {
+      "code": "ibuprofeno",
+      "display": "Ibuprofeno"
+    },
+    {
+      "code": "diclofenaco",
+      "display": "Diclofenaco"
+    },
+    {
+      "code": "paracetamol",
+      "display": "Paracetamol"
+    },
+    {
+      "code": "warfarina",
+      "display": "Warfarina"
+    },
+    {
+      "code": "enalapril",
+      "display": "Enalapril"
+    },
+    {
+      "code": "metformina",
+      "display": "Metformina"
+    },
+    {
+      "code": "omeprazol",
+      "display": "Omeprazol"
+    },
+    {
+      "code": "losartan",
+      "display": "Losartán"
+    },
+    {
+      "code": "ciprofloxacino",
+      "display": "Ciprofloxacino"
+    },
+    {
+      "code": "azitromicina",
+      "display": "Azitromicina"
+    },
+    {
+      "code": "loratadina",
+      "display": "Loratadina"
+    }
+  ]
+}

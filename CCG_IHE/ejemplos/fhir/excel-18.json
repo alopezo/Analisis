@@ -1,0 +1,145 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/excel-18"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/excel-18"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/excel-18",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "excel-18",
+              "name": [
+                {
+                  "text": "Paciente sintetico excel-18"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/excel-18",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "excel-18",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/excel-18"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/excel-18",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "excel-18",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
+                    "code": "ninguna"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/excel-18"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/excel-18",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "excel-18",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/excel-18"
+              },
+              "valueQuantity": {
+                "value": 95,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/excel-18",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "excel-18",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "enalapril"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/excel-18"
+              },
+              "encounter": {
+                "reference": "Encounter/excel-18"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 30,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

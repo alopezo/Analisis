@@ -1,0 +1,23 @@
+{
+  "name": "org.example.ccg.alertas",
+  "version": "0.2.4",
+  "type": "fhir.ig",
+  "title": "Alertas de medicamentos",
+  "description": "Prototipo didactico IHE CCG con reglas de alergia dosis e interacciones",
+  "keywords": [
+    "fhir",
+    "ccg",
+    "alertas"
+  ],
+  "fhirVersions": [
+    "4.0.1"
+  ],
+  "canonical": "https://example.org/ccg",
+  "dependencies": {
+    "ihe.qrph.ccg": "1.0.0"
+  },
+  "files": [
+    "*.json"
+  ],
+  "license": "UNLICENSED"
+}

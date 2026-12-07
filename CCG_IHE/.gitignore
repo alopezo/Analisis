@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+tmp/
+*.log
+
+# Evidencia resumida; las respuestas y trazas se regeneran al ejecutar.
+reportes/*
+!reportes/resumen.json
+!reportes/resultados-motor.json
+!reportes/resultados-registro.json
+!reportes/validacion-fhir.json
+!reportes/pruebas-contexto.tap
+__pycache__/
+*.pyc
+~$*

@@ -1,0 +1,176 @@
+# Ejecucion del laboratorio
+
+## Componentes
+
+| URL local | Funcion |
+| --- | --- |
+| `http://localhost:8080/fhir` | HAPI FHIR R4 y Clinical Reasoning habilitado |
+| `http://localhost:8090/fhir` | Interfaz didactica de Apply Guideline |
+| `http://localhost:4873` | Registro NPM Verdaccio aislado |
+
+Las imagenes se fijan por digest en `infra/compose.yaml`. El registro permite
+publicacion anonima y solo se expone en loopback. Todos los ejemplos son sinteticos.
+La base H2 de HAPI es efimera en esta configuracion; los scripts recargan los
+artefactos. El volumen del registro conserva los paquetes entre reinicios.
+
+```mermaid
+flowchart LR
+  Excel[Excel didactico] --> Generador[Generador de guia y CQL]
+  Generador --> Paquete[Paquete FHIR]
+  Paquete -->|QRPH-63: npm publish| Registro[Registro NPM local]
+  Registro -->|QRPH-61: npm search| Cliente[Cliente de guias]
+  Registro -->|QRPH-62: npm install| Cliente
+  Cliente -->|Carga de artefactos| HAPI[HAPI FHIR y CQL]
+  Contexto[Contexto FHIR del paciente] -->|Apply Guideline| Motor[Interfaz didactica]
+  Motor -->|r5.apply| HAPI
+  HAPI -->|Resultado de evaluacion| Motor
+  Motor --> Bundle[Bundle de recomendaciones]
+```
+
+## Arranque y pruebas
+
+Requiere Docker Desktop con contenedores Linux, Node 24 y Java 21 o posterior.
+La regeneracion desde Excel requiere Python y `openpyxl`.
+
+Desde la raiz en PowerShell:
+
+```powershell
+docker compose -f infra/compose.yaml up -d
+# Esperar a que http://localhost:8080/fhir/metadata responda.
+node --test scripts/contexto.test.mjs
+node scripts/probar-hapi.mjs
+$env:APPLY_BASE = 'http://localhost:8090/fhir'
+node scripts/probar-hapi.mjs
+Remove-Item Env:APPLY_BASE
+```
+
+`probar-hapi.mjs` carga las definiciones, guarda el CapabilityStatement y ejecuta
+los casos. Verifica las CARDs efectivamente asociadas a CommunicationRequest y
+rechaza OperationOutcome con errores aunque el HTTP sea 200. No modifica pacientes
+persistidos: entrega el contexto en el parametro `data`.
+
+Los informes quedan en `reportes/resultados-hapi.json` y
+`reportes/resultados-motor.json`. Cada peticion tiene una respuesta completa
+con prefijos `hapi-apply-` y `motor-apply-`.
+
+La suite contiene 29 escenarios: los 20 ejemplos del Excel, cuyos resultados
+esperados se toman de sus celdas guardadas, y nueve casos adicionales. Ademas,
+ocho pruebas locales comprueban el contrato de entrada y el rechazo de datos
+incompletos o inconsistentes.
+
+## Repetir una peticion manualmente
+
+```powershell
+$request = Get-Content -Raw -Encoding UTF8 ejemplos/fhir/alergia-positiva.json
+Invoke-RestMethod -Method Post `
+  -Uri 'http://localhost:8090/fhir/PlanDefinition/alertas-medicamentos/$apply' `
+  -ContentType 'application/fhir+json' -Body ([Text.Encoding]::UTF8.GetBytes($request))
+```
+
+El caso `negativo.json` debe devolver un Bundle sin propuestas. El caso
+`multiples-alertas.json` debe devolver tres recomendaciones. Dosis minima y maxima
+son limites inclusivos; una dosis menor al minimo genera alerta. La interaccion
+se evalua en ambos sentidos.
+
+## Distribucion de las guias
+
+```powershell
+# Preparar paquetes oficiales si todavia no estan en tmp/vendor:
+# python scripts/preparar-cache-fhir.py
+./scripts/demo-registro.ps1
+$env:GUIDE_DIR = Join-Path (Get-Location) 'tmp/consumidor/node_modules/org.example.ccg.alertas'
+$env:APPLY_BASE = 'http://localhost:8090/fhir'
+node scripts/probar-hapi.mjs
+Remove-Item Env:GUIDE_DIR,Env:APPLY_BASE
+```
+
+El script puebla las dependencias oficiales del registro, publica la version local
+si no existe, ejecuta `npm search` e instala la guia con `npm install` en
+`tmp/consumidor`. Compara SHA-256 de cada JSON recibido con el origen.
+Usa `--ignore-scripts`. El token didactico es solo un marcador que exige el cliente
+NPM; no es una credencial de una cuenta ni autoriza un servicio externo.
+Publicacion y busqueda requieren que el registro haya terminado de arrancar.
+
+Ultima version verificada en esta etapa: `org.example.ccg.alertas@0.2.4`.
+No se asigna una licencia abierta a los datos originales: el paquete del
+prototipo usa `UNLICENSED`. Las dependencias oficiales conservan sus manifiestos.
+
+Paquete: `org.example.ccg.alertas`, version del archivo
+`paquetes/alertas-medicamentos/package.json`. Las dependencias NPM son los paquetes
+FHIR oficiales del IG; no son librerias de codigo del motor.
+
+## Validacion oficial
+
+Herramienta usada: HL7 Validator CLI 7.0.9. Guardar su JAR en
+`tmp/vendor/validator_cli.jar`; la descarga es
+`https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.9/validator_cli.jar`.
+El paquete CCG 1.0.0 se obtiene de `https://profiles.ihe.net/QRPH/CCG/package.tgz`.
+
+```powershell
+python scripts/preparar-cache-fhir.py
+./scripts/validar-fhir.ps1
+```
+
+No ejecutar dos validadores contra la misma cache. La primera carga de
+dependencias puede tardar varios minutos. `-tx n/a` deshabilita el servidor
+terminologico remoto: el informe no demuestra validacion terminologica completa.
+
+Perfiles declarados: Folder CCG, Library CCG, PlanDefinition computable CPG y
+ActivityDefinition computable CPG. Declarar `meta.profile` solicita validacion;
+no acredita por si solo cumplimiento. El paquete incluye ImplementationGuide,
+pero aun no declara el perfil `ccg-deployment`.
+
+Resultado de esta etapa (version 0.2.4): 11 recursos revisados, cero errores,
+cero fallos fatales y tres advertencias relativas al tipo MIME
+`text/cql-identifier` sin servicio terminologico remoto. Se permitieron
+explicitamente las URLs `example.org`, ya que son identificadores didacticos.
+El resumen verificable esta en `reportes/resumen.json` y el detalle en
+`reportes/validacion-fhir.json`. Esto valida los perfiles declarados en el alcance
+indicado, no la conformidad completa del sistema con IHE CCG.
+
+SHA-256 del JAR utilizado:
+`231fad8b6787b29c78d58057aec29210261c1c2c7436669fb8283e76a5b0c350`.
+
+## Regenerar artefactos
+
+```powershell
+python scripts/construir.py
+./scripts/validar-estructura.ps1
+```
+
+Se conserva el Excel original y su SHA-256 en el catalogo. Al cambiar la logica,
+incrementar VERSION en `scripts/construir.py`: el motor cachea compilaciones CQL
+por nombre y version. Las versiones publicadas no se sobrescriben.
+
+## Limites de conformidad pendientes
+
+El adaptador ejecuta CQL real en HAPI mediante `$r5.apply`, extrae el Bundle de
+Parameters y normaliza las propuestas a `$apply`. Agrega un vinculo canonico a la
+CARD en cada CommunicationRequest. La evaluacion no esta reimplementada en JavaScript.
+
+No se declara conformidad completa IHE CCG: faltan el contexto IPS completo del
+Common Content Model (organizacion, ubicacion, profesionales y Bundle IPS), la
+auditoria BALP con AuditEvent, firma/Provenance, cierre del ciclo de recomendaciones
+y validacion del paquete contra `ccg-deployment`. El log NDJSON del motor es una
+traza de desarrollo, no una implementacion BALP.
+
+La alerta al prescriptor usa CommunicationRequest de CPG. No se fuerza el tipo
+CCG Provide Information, cuyo proposito publicado es informar al paciente.
+Debe resolverse la representacion de este caso de uso antes de reclamar un tipo
+de CARD CCG especifico. El paquete oficial 1.0.0 tambien contiene una discrepancia
+en `CCG-ID-and-URL-match`: el texto exige coincidencia, mientras la expresion usa
+`url.contains(id).not()`. No se alteran perfiles oficiales para ocultarla.
+
+Las dosis son magnitudes didacticas del Excel; no se infieren periodicidad,
+via ni dosis diaria. El prototipo admite exclusivamente mg y kg. Medicamento
+desconocido, alergias ausentes, peso invalido o unidades diferentes se rechazan
+antes de ejecutar el motor; no se interpretan como ausencia de riesgo.
+
+## Detener los servicios
+
+```powershell
+docker compose -f infra/compose.yaml down
+```
+
+Este comando conserva los volumenes. No usar `down -v` si se quiere conservar
+la publicacion local de las guias.

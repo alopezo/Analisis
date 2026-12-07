@@ -1,0 +1,145 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/negativo"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/negativo"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/negativo",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "negativo",
+              "name": [
+                {
+                  "text": "Paciente sintetico negativo"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/negativo",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "negativo",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/negativo"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/negativo",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "negativo",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
+                    "code": "aines"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/negativo"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/negativo",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "negativo",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/negativo"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/negativo",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "negativo",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "amoxicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/negativo"
+              },
+              "encounter": {
+                "reference": "Encounter/negativo"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1500,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

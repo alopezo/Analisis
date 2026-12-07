@@ -1,0 +1,32 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "alertas",
+  "url": "https://example.org/ccg/CodeSystem/alertas",
+  "version": "0.2.4",
+  "name": "AlertasLocales",
+  "title": "Codigos locales: alertas",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-07",
+  "publisher": "CCG IHE - prototipo didactico",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Codigos locales: alertas</p><p>Version 0.2.4. Borrador didactico; datos ficticios.</p></div>"
+  },
+  "content": "complete",
+  "caseSensitive": true,
+  "concept": [
+    {
+      "code": "alergia-medicamento",
+      "display": "Posible alergia: revisar la prescripcion"
+    },
+    {
+      "code": "dosis-medicamento",
+      "display": "Dosis fuera del rango didactico: revisar la prescripcion"
+    },
+    {
+      "code": "interaccion-medicamento",
+      "display": "Posible interaccion: revisar la prescripcion"
+    }
+  ]
+}

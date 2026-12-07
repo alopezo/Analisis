@@ -1,0 +1,56 @@
+# Prototipo IHE CCG de alertas de medicamentos
+
+Proyecto didáctico para comprender las transacciones QRPH-61, QRPH-62,
+QRPH-63 y QRPH-64 mediante un ejemplo pequeño y trazable.
+
+## Estado actual
+
+Laboratorio con HAPI FHIR R4, motor CQL, interfaz de `$apply` y registro NPM local.
+Las reglas de alergia, dosis e interacciones se generan desde el Excel.
+Los artefactos siguen en estado draft y no se declara conformidad completa IHE CCG.
+Los datos son ficticios y exclusivamente didacticos.
+
+Ver [instrucciones de ejecucion y limites](docs/02-ejecucion.md).
+
+## Organización
+
+| Ruta | Contenido |
+| --- | --- |
+| `contexto/` | Documentación original del proyecto |
+| `datos/` | Excel original, conservado sin cambios |
+| `guias/alertas-medicamentos/` | Catálogo de reglas y borradores FHIR |
+| `ejemplos/alergia/` | Entradas y resultados esperados del primer caso |
+| `docs/` | Modelo, decisiones y pasos de implementación |
+| `infra/` | Docker Compose: HAPI, motor y Verdaccio |
+| `motor/` | Adaptacion de apply y comprobacion del contexto |
+| `paquetes/` | Paquete FHIR distribuible por NPM |
+| `reportes/` | Evidencia de las ejecuciones y validaciones |
+| `scripts/` | Comprobaciones locales de los archivos |
+
+Empezar por [el primer caso](docs/01-caso-alergia.md).
+
+## Comprobación local
+
+Desde la raíz, en PowerShell:
+
+```powershell
+./scripts/validar-estructura.ps1
+```
+
+Esta comprobación verifica JSON, referencias locales y casos didácticos.
+No sustituye un validador FHIR ni un motor de ejecución CCG.
+
+## Etapas de trabajo
+
+1. Mapeo FHIR y logica CQL de alergia: implementados.
+2. Validacion de 11 artefactos con los perfiles declarados CCG/CPG: cero errores,
+   tres advertencias con terminologia remota deshabilitada.
+3. HAPI FHIR Docker y consulta de capacidades: implementados.
+4. Flujo didactico de QRPH-64 con motor HAPI: implementado; conformidad completa pendiente.
+5. Paquete 0.2.4 publicado, encontrado e instalado desde el registro NPM local;
+   archivos recuperados verificados por SHA-256.
+6. Dosis e interacciones: incorporadas, incluyendo limites e interaccion inversa.
+
+Pruebas: 29 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
+Excel; ocho pruebas de contrato de entrada aprobadas. Ver
+[resumen de evidencia](reportes/resumen.json).

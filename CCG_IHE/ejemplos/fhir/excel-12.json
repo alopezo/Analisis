@@ -1,0 +1,145 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/excel-12"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/excel-12"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/excel-12",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "excel-12",
+              "name": [
+                {
+                  "text": "Paciente sintetico excel-12"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/excel-12",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "excel-12",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/excel-12"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/excel-12",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "excel-12",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
+                    "code": "penicilina"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/excel-12"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/excel-12",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "excel-12",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/excel-12"
+              },
+              "valueQuantity": {
+                "value": 78,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/excel-12",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "excel-12",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "ampicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/excel-12"
+              },
+              "encounter": {
+                "reference": "Encounter/excel-12"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 3000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "alertas-medicamentos",
+  "version": "0.2.4",
+  "uso": "didactico",
+  "fuente": "datos/cdss_farmacia_excel.xlsx",
+  "medicamentos": [
+    {
+      "codigo": "amoxicilina",
+      "nombre": "Amoxicilina",
+      "categoriaAlergia": "penicilina",
+      "dosisMinMgKg": 20,
+      "dosisMaxMgKg": 40,
+      "origen": "Medicamentos_Referencia!A2:D2"
+    },
+    {
+      "codigo": "ampicilina",
+      "nombre": "Ampicilina",
+      "categoriaAlergia": "penicilina",
+      "dosisMinMgKg": 25,
+      "dosisMaxMgKg": 50,
+      "origen": "Medicamentos_Referencia!A3:D3"
+    },
+    {
+      "codigo": "trimetoprima-sulfametoxazol",
+      "nombre": "Trimetoprima Sulfametoxazol",
+      "categoriaAlergia": "sulfas",
+      "dosisMinMgKg": 6,
+      "dosisMaxMgKg": 12,
+      "origen": "Medicamentos_Referencia!A4:D4"
+    },
+    {
+      "codigo": "ibuprofeno",
+      "nombre": "Ibuprofeno",
+      "categoriaAlergia": "aines",
+      "dosisMinMgKg": 5,
+      "dosisMaxMgKg": 10,
+      "origen": "Medicamentos_Referencia!A5:D5"
+    },
+    {
+      "codigo": "diclofenaco",
+      "nombre": "Diclofenaco",
+      "categoriaAlergia": "aines",
+      "dosisMinMgKg": 1,
+      "dosisMaxMgKg": 3,
+      "origen": "Medicamentos_Referencia!A6:D6"
+    },
+    {
+      "codigo": "paracetamol",
+      "nombre": "Paracetamol",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 10,
+      "dosisMaxMgKg": 15,
+      "origen": "Medicamentos_Referencia!A7:D7"
+    },
+    {
+      "codigo": "warfarina",
+      "nombre": "Warfarina",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 0.05,
+      "dosisMaxMgKg": 0.15,
+      "origen": "Medicamentos_Referencia!A8:D8"
+    },
+    {
+      "codigo": "enalapril",
+      "nombre": "Enalapril",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 0.1,
+      "dosisMaxMgKg": 0.5,
+      "origen": "Medicamentos_Referencia!A9:D9"
+    },
+    {
+      "codigo": "metformina",
+      "nombre": "Metformina",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 10,
+      "dosisMaxMgKg": 20,
+      "origen": "Medicamentos_Referencia!A10:D10"
+    },
+    {
+      "codigo": "omeprazol",
+      "nombre": "Omeprazol",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 0.5,
+      "dosisMaxMgKg": 1,
+      "origen": "Medicamentos_Referencia!A11:D11"
+    },
+    {
+      "codigo": "losartan",
+      "nombre": "Losartán",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 0.5,
+      "dosisMaxMgKg": 1.4,
+      "origen": "Medicamentos_Referencia!A12:D12"
+    },
+    {
+      "codigo": "ciprofloxacino",
+      "nombre": "Ciprofloxacino",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 10,
+      "dosisMaxMgKg": 20,
+      "origen": "Medicamentos_Referencia!A13:D13"
+    },
+    {
+      "codigo": "azitromicina",
+      "nombre": "Azitromicina",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 5,
+      "dosisMaxMgKg": 10,
+      "origen": "Medicamentos_Referencia!A14:D14"
+    },
+    {
+      "codigo": "loratadina",
+      "nombre": "Loratadina",
+      "categoriaAlergia": "ninguna",
+      "dosisMinMgKg": 0.1,
+      "dosisMaxMgKg": 0.3,
+      "origen": "Medicamentos_Referencia!A15:D15"
+    }
+  ],
+  "reglas": [
+    {
+      "id": "alergia-medicamento",
+      "version": "0.2.4",
+      "estado": "draft",
+      "codigoAlerta": "ALERGIA_MEDICAMENTO",
+      "expresion": "Alergia",
+      "mensaje": "Posible alergia: revisar la prescripcion",
+      "card": "fhir/PlanDefinition-alergia-medicamento.json"
+    },
+    {
+      "id": "dosis-medicamento",
+      "version": "0.2.4",
+      "estado": "draft",
+      "codigoAlerta": "DOSIS_MEDICAMENTO",
+      "expresion": "DosisFueraDeRango",
+      "mensaje": "Dosis fuera del rango didactico: revisar la prescripcion",
+      "card": "fhir/PlanDefinition-dosis-medicamento.json"
+    },
+    {
+      "id": "interaccion-medicamento",
+      "version": "0.2.4",
+      "estado": "draft",
+      "codigoAlerta": "INTERACCION_MEDICAMENTO",
+      "expresion": "Interaccion",
+      "mensaje": "Posible interaccion: revisar la prescripcion",
+      "card": "fhir/PlanDefinition-interaccion-medicamento.json"
+    }
+  ],
+  "interacciones": [
+    {
+      "a": "warfarina",
+      "b": "ibuprofeno",
+      "riesgo": "Alto",
+      "descripcion": "Aumenta riesgo de sangrado",
+      "origen": "Interacciones!A2:E2"
+    },
+    {
+      "a": "warfarina",
+      "b": "amoxicilina",
+      "riesgo": "Medio",
+      "descripcion": "Puede alterar el efecto anticoagulante",
+      "origen": "Interacciones!A3:E3"
+    },
+    {
+      "a": "enalapril",
+      "b": "ibuprofeno",
+      "riesgo": "Medio",
+      "descripcion": "Reduce efecto antihipertensivo y riesgo renal",
+      "origen": "Interacciones!A4:E4"
+    },
+    {
+      "a": "metformina",
+      "b": "ciprofloxacino",
+      "riesgo": "Medio",
+      "descripcion": "Riesgo de hipoglucemia",
+      "origen": "Interacciones!A5:E5"
+    },
+    {
+      "a": "losartan",
+      "b": "ibuprofeno",
+      "riesgo": "Medio",
+      "descripcion": "Reduce efecto antihipertensivo",
+      "origen": "Interacciones!A6:E6"
+    },
+    {
+      "a": "omeprazol",
+      "b": "warfarina",
+      "riesgo": "Alto",
+      "descripcion": "Aumenta niveles de warfarina y riesgo de sangrado",
+      "origen": "Interacciones!A7:E7"
+    },
+    {
+      "a": "azitromicina",
+      "b": "warfarina",
+      "riesgo": "Medio",
+      "descripcion": "Puede potenciar el efecto anticoagulante",
+      "origen": "Interacciones!A8:E8"
+    },
+    {
+      "a": "ciprofloxacino",
+      "b": "warfarina",
+      "riesgo": "Alto",
+      "descripcion": "Aumenta riesgo de sangrado",
+      "origen": "Interacciones!A9:E9"
+    }
+  ],
+  "fuenteSha256": "a36f7ebd35670fbb99d7a2ced84c062991f53ad39a1c6bfb0d8ef20a1ed8181e"
+}

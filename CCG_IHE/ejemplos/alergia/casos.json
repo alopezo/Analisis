@@ -1,0 +1,56 @@
+{
+  "regla": "alergia-medicamento",
+  "version": "0.2.4",
+  "formato": "contrato-local-no-fhir",
+  "casos": [
+    {
+      "id": "alergia-coincidente",
+      "entrada": {
+        "paciente": "paciente-demo-01",
+        "alergiasActivas": [
+          "penicilina"
+        ],
+        "medicamentoPropuesto": "amoxicilina"
+      },
+      "esperado": {
+        "estado": "alerta",
+        "codigo": "ALERGIA_MEDICAMENTO"
+      }
+    },
+    {
+      "id": "sin-coincidencia",
+      "entrada": {
+        "paciente": "paciente-demo-02",
+        "alergiasActivas": [
+          "penicilina"
+        ],
+        "medicamentoPropuesto": "ibuprofeno"
+      },
+      "esperado": {
+        "estado": "sin-alerta"
+      }
+    },
+    {
+      "id": "alergias-desconocidas",
+      "entrada": {
+        "paciente": "paciente-demo-03",
+        "alergiasActivas": null,
+        "medicamentoPropuesto": "amoxicilina"
+      },
+      "esperado": {
+        "estado": "datos-insuficientes"
+      }
+    },
+    {
+      "id": "medicamento-desconocido",
+      "entrada": {
+        "paciente": "paciente-demo-04",
+        "alergiasActivas": [],
+        "medicamentoPropuesto": "fuera-del-catalogo"
+      },
+      "esperado": {
+        "estado": "datos-insuficientes"
+      }
+    }
+  ]
+}

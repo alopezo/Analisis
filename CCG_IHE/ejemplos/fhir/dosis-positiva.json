@@ -1,0 +1,145 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/dosis-positiva"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/dosis-positiva"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/dosis-positiva",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "dosis-positiva",
+              "name": [
+                {
+                  "text": "Paciente sintetico dosis-positiva"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/dosis-positiva",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "dosis-positiva",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/dosis-positiva"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/dosis-positiva",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "dosis-positiva",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
+                    "code": "aines"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/dosis-positiva"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/dosis-positiva",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "dosis-positiva",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-positiva"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/dosis-positiva",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "dosis-positiva",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "amoxicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-positiva"
+              },
+              "encounter": {
+                "reference": "Encounter/dosis-positiva"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 5000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

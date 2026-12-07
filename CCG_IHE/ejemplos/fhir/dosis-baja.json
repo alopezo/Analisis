@@ -1,0 +1,145 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/dosis-baja"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/dosis-baja"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/dosis-baja",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "dosis-baja",
+              "name": [
+                {
+                  "text": "Paciente sintetico dosis-baja"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/dosis-baja",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "dosis-baja",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/dosis-baja"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/dosis-baja",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "dosis-baja",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
+                    "code": "aines"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/dosis-baja"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/dosis-baja",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "dosis-baja",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-baja"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/dosis-baja",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "dosis-baja",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "amoxicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-baja"
+              },
+              "encounter": {
+                "reference": "Encounter/dosis-baja"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1399,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

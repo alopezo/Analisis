@@ -33,34 +33,36 @@ pertenece al conjunto (ver [el diseno](03-mapeo-snomed.md)).
 
 ## Ejemplos del Excel (20)
 
-Prescripciones de la hoja `Prescripciones` del Excel original. El resultado esperado sale
-de las celdas guardadas en el Excel, que funcionan como oraculo independiente. Las
+Prescripciones de la hoja `Prescripciones` del Excel original; `excel-NN` corresponde a
+la fila con `id_prescripcion` NN. El resultado esperado sale de las celdas guardadas en
+el Excel, que funcionan como oraculo independiente. Los rangos de dosis son peso x
+minimo y peso x maximo en mg/kg de la hoja `Medicamentos_Referencia`. Las
 categorias de alergia del Excel se codifican como 764146007 |Penicillin|, 372665008
 |Non-steroidal anti-inflammatory agent|, 372788003 |Sulfonamide antibacterial| y
 716186003 |No known allergy|. Dan el mismo resultado que en la version 0.2.4.
 
 | Caso | Foco | Alergia | Dosis | Interaccion | Medicamento propuesto | Alergia registrada | Peso | Dosis | Medicamento activo | Que demuestra |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `excel-01` | Las tres | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 716186003 No known allergy | 70 kg | 800 mg | — | Fila 1 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-02` | Alergia | **Alerta** | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 764146007 Penicillin | 65 kg | 1500 mg | — | Fila 2 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-03` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 55 kg | 300 mg | 375383004 Warfarin sodium 6 mg oral tablet | Fila 3 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-04` | Dosis | — | **Alerta** | — | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | 716186003 No known allergy | 80 kg | 2000 mg | — | Fila 4 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-05` | Alergia | **Alerta** | — | — | 409619002 Sulfamethoxazole 100 mg and trimethoprim 20 mg oral tablet | 372788003 Sulfonamide antibacterial | 60 kg | 500 mg | — | Fila 5 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-06` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 90 kg | 500 mg | 318851002 Enalapril maleate 5 mg oral tablet | Fila 6 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-07` | Las tres | — | — | — | 318956006 Losartan potassium 50 mg oral tablet | 716186003 No known allergy | 50 kg | 40 mg | — | Fila 7 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-08` | Alergia | **Alerta** | — | — | 374627000 Diclofenac sodium 50 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 75 kg | 150 mg | — | Fila 8 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-09` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 68 kg | 5 mg | 317307004 Omeprazole 40 mg oral tablet | Fila 9 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-10` | Las tres | — | — | — | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 85 kg | 1200 mg | — | Fila 10 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-11` | Interaccion | — | — | **Alerta** | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 45 kg | 600 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Fila 11 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-12` | Alergia | **Alerta** | — | — | 323571002 Ampicillin 500 mg oral capsule | 764146007 Penicillin | 78 kg | 3000 mg | — | Fila 12 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-13` | Dosis | — | **Alerta** | — | 1148505006 Azithromycin 600 mg oral tablet | 716186003 No known allergy | 88 kg | 300 mg | — | Fila 13 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-14` | Las tres | — | — | — | 320822001 Loratadine 10 mg oral tablet | 716186003 No known allergy | 58 kg | 10 mg | — | Fila 14 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-15` | Dosis | — | **Alerta** | — | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 25 kg | 300 mg | — | Fila 15 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-16` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 82 kg | 500 mg | 318956006 Losartan potassium 50 mg oral tablet | Fila 16 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-17` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 63 kg | 6 mg | 1148505006 Azithromycin 600 mg oral tablet | Fila 17 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-18` | Las tres | — | — | — | 318851002 Enalapril maleate 5 mg oral tablet | 716186003 No known allergy | 95 kg | 30 mg | — | Fila 18 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-19` | Las tres | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 372788003 Sulfonamide antibacterial | 40 kg | 500 mg | — | Fila 19 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
-| `excel-20` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 72 kg | 4 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Fila 20 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-01` | Las tres | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 716186003 No known allergy | 70 kg | 800 mg | — | Paracetamol 800 mg dentro del rango (700-1050 mg); sin alergias conocidas ni medicamentos activos: ninguna regla se dispara. |
+| `excel-02` | Alergia | **Alerta** | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 764146007 Penicillin | 65 kg | 1500 mg | — | Alergia a la clase penicilina y un comprimido de amoxicilina: el producto se resuelve a su ingrediente, que esta bajo penicilina. Dosis en rango (1300-2600 mg). |
+| `excel-03` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 55 kg | 300 mg | 375383004 Warfarin sodium 6 mg oral tablet | Ibuprofeno con warfarina sodica activa: par warfarina-ibuprofeno; la sal entra en el conjunto de warfarina por Is modification of. |
+| `excel-04` | Dosis | — | **Alerta** | — | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | 716186003 No known allergy | 80 kg | 2000 mg | — | Ciprofloxacino 2000 mg supera el maximo (80 kg x 20 mg/kg = 1600 mg). |
+| `excel-05` | Alergia | **Alerta** | — | — | 409619002 Sulfamethoxazole 100 mg and trimethoprim 20 mg oral tablet | 372788003 Sulfonamide antibacterial | 60 kg | 500 mg | — | Alergia a las sulfonamidas antibioticas y trimetoprima-sulfametoxazol: el sulfametoxazol esta bajo la clase. |
+| `excel-06` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 90 kg | 500 mg | 318851002 Enalapril maleate 5 mg oral tablet | Ibuprofeno con enalapril maleato activo: par enalapril-ibuprofeno a traves de la sal. |
+| `excel-07` | Las tres | — | — | — | 318956006 Losartan potassium 50 mg oral tablet | 716186003 No known allergy | 50 kg | 40 mg | — | Losartan 40 mg dentro del rango (25-70 mg) y sin medicamentos activos: ninguna regla se dispara. |
+| `excel-08` | Alergia | **Alerta** | — | — | 374627000 Diclofenac sodium 50 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 75 kg | 150 mg | — | Alergia a AINE y diclofenaco sodico: el diclofenaco esta bajo la clase AINE y la sal sodica entra por Is modification of. |
+| `excel-09` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 68 kg | 5 mg | 317307004 Omeprazole 40 mg oral tablet | Warfarina sodica propuesta con omeprazol activo: par omeprazol-warfarina. |
+| `excel-10` | Las tres | — | — | — | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 85 kg | 1200 mg | — | Metformina 1200 mg dentro del rango (850-1700 mg): ninguna regla se dispara. |
+| `excel-11` | Interaccion | — | — | **Alerta** | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 45 kg | 600 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Metformina con ciprofloxacino activo: par metformina-ciprofloxacino. |
+| `excel-12` | Alergia | **Alerta** | — | — | 323571002 Ampicillin 500 mg oral capsule | 764146007 Penicillin | 78 kg | 3000 mg | — | Alergia a penicilina y ampicilina: la ampicilina tambien esta bajo la clase penicilina. |
+| `excel-13` | Dosis | — | **Alerta** | — | 1148505006 Azithromycin 600 mg oral tablet | 716186003 No known allergy | 88 kg | 300 mg | — | Azitromicina 300 mg por debajo del minimo (88 kg x 5 mg/kg = 440 mg). |
+| `excel-14` | Las tres | — | — | — | 320822001 Loratadine 10 mg oral tablet | 716186003 No known allergy | 58 kg | 10 mg | — | Loratadina 10 mg dentro del rango (5,8-17,4 mg): ninguna regla se dispara. |
+| `excel-15` | Dosis | — | **Alerta** | — | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 25 kg | 300 mg | — | Ibuprofeno 300 mg supera el maximo para 25 kg (25 x 10 mg/kg = 250 mg). |
+| `excel-16` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 82 kg | 500 mg | 318956006 Losartan potassium 50 mg oral tablet | Ibuprofeno con losartan potasico activo: par losartan-ibuprofeno a traves de la sal. |
+| `excel-17` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 63 kg | 6 mg | 1148505006 Azithromycin 600 mg oral tablet | Warfarina sodica propuesta con azitromicina activa: par azitromicina-warfarina. |
+| `excel-18` | Las tres | — | — | — | 318851002 Enalapril maleate 5 mg oral tablet | 716186003 No known allergy | 95 kg | 30 mg | — | Enalapril 30 mg dentro del rango (9,5-47,5 mg): ninguna regla se dispara. |
+| `excel-19` | Alergia | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 372788003 Sulfonamide antibacterial | 40 kg | 500 mg | — | Alergia a sulfonamidas y paracetamol: el paracetamol no esta bajo esa clase, asi que no hay alerta. Dosis en rango (400-600 mg). |
+| `excel-20` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 72 kg | 4 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Warfarina sodica propuesta con ciprofloxacino activo: par ciprofloxacino-warfarina. |
 
 ## Casos base (9)
 

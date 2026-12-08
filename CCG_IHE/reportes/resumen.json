@@ -1,11 +1,11 @@
 {
-  "version": "0.2.4",
+  "version": "0.3.0",
   "escenarios": {
-    "total": 29,
-    "aprobados": 29
+    "total": 40,
+    "aprobados": 40
   },
   "validacion": {
-    "recursos": 11,
+    "recursos": 10,
     "errores": 0,
     "fatales": 0,
     "advertencias": 3,
@@ -17,12 +17,12 @@
     "urlsDeEjemploPermitidas": true
   },
   "registro": {
-    "install": "ok",
-    "hashes": "coinciden",
+    "package": "org.example.ccg.alertas@0.3.0",
     "registry": "http://localhost:4873",
     "publish": "disponible",
     "search": "ok",
-    "package": "org.example.ccg.alertas@0.2.4"
+    "install": "ok",
+    "hashes": "coinciden"
   },
   "conformidadCompletaCCG": false,
   "sourceExcelSha256": "a36f7ebd35670fbb99d7a2ced84c062991f53ad39a1c6bfb0d8ef20a1ed8181e",

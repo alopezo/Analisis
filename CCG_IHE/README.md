@@ -46,7 +46,7 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
 ## Etapas de trabajo
 
 1. Mapeo FHIR y logica CQL de alergia: implementados.
-2. Validacion de 11 artefactos con los perfiles declarados CCG/CPG: cero errores,
+2. Validacion de 10 artefactos con los perfiles declarados CCG/CPG: cero errores,
    tres advertencias con terminologia remota deshabilitada.
 3. HAPI FHIR Docker y consulta de capacidades: implementados.
 4. Flujo didactico de QRPH-64 con motor HAPI: implementado; conformidad completa pendiente.

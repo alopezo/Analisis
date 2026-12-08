@@ -140,7 +140,7 @@ ActivityDefinition computable CPG. Declarar `meta.profile` solicita validacion;
 no acredita por si solo cumplimiento. El paquete incluye ImplementationGuide,
 pero aun no declara el perfil `ccg-deployment`.
 
-Resultado de esta etapa (version 0.2.4): 11 recursos revisados, cero errores,
+Resultado de esta etapa (version 0.3.0): 10 recursos revisados, cero errores,
 cero fallos fatales y tres advertencias relativas al tipo MIME
 `text/cql-identifier` sin servicio terminologico remoto. Se permitieron
 explicitamente las URLs `example.org`, ya que son identificadores didacticos.

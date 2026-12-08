@@ -6,21 +6,21 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\ActivityDefinition-alergia-medicamento.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/CodeSystem-alertas.json"
       }],
       "issue" : [{
         "severity" : "information",
         "code" : "informational",
         "details" : {
-          "text" : "TODO OK"
+          "text" : "All OK"
         }
       }]
     }
@@ -30,140 +30,48 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Information</td><td>Library.relatedArtifact[0].resource</td><td>Invalid Content</td><td>A definition could not be found for Canonical URL 'http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701'</td><td/><td>InstanceValidator</td></tr><tr><td>Information</td><td>Library.content[0].contentType</td><td>Invalid Code</td><td>The value provided ('text/cql') could not be validated in the absence of a terminology server</td><td/><td>TerminologyEngine</td></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\ActivityDefinition-dosis-medicamento.json"
-      }],
-      "issue" : [{
-        "severity" : "information",
-        "code" : "informational",
-        "details" : {
-          "text" : "TODO OK"
-        }
-      }]
-    }
-  },
-  {
-    "resource" : {
-      "resourceType" : "OperationOutcome",
-      "text" : {
-        "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
-      },
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\ActivityDefinition-interaccion-medicamento.json"
-      }],
-      "issue" : [{
-        "severity" : "information",
-        "code" : "informational",
-        "details" : {
-          "text" : "TODO OK"
-        }
-      }]
-    }
-  },
-  {
-    "resource" : {
-      "resourceType" : "OperationOutcome",
-      "text" : {
-        "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
-      },
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\CodeSystem-alertas.json"
-      }],
-      "issue" : [{
-        "severity" : "information",
-        "code" : "informational",
-        "details" : {
-          "text" : "TODO OK"
-        }
-      }]
-    }
-  },
-  {
-    "resource" : {
-      "resourceType" : "OperationOutcome",
-      "text" : {
-        "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
-      },
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\CodeSystem-categorias-alergia.json"
-      }],
-      "issue" : [{
-        "severity" : "information",
-        "code" : "informational",
-        "details" : {
-          "text" : "TODO OK"
-        }
-      }]
-    }
-  },
-  {
-    "resource" : {
-      "resourceType" : "OperationOutcome",
-      "text" : {
-        "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
-      },
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\CodeSystem-medicamentos.json"
-      }],
-      "issue" : [{
-        "severity" : "information",
-        "code" : "informational",
-        "details" : {
-          "text" : "TODO OK"
-        }
-      }]
-    }
-  },
-  {
-    "resource" : {
-      "resourceType" : "OperationOutcome",
-      "text" : {
-        "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Information</td><td>Library.content[0].contentType</td><td>Invalid Code</td><td>El valor provisto ('text/cql') no pudo ser validado en ausencia de un servidor terminológico</td><td/><td>TerminologyEngine</td></tr></table></div>"
-      },
-      "extension" : [{
-        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
-      },
-      {
-        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\Library-alertas-medicamentos.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/Library-alertas-medicamentos.json"
       }],
       "issue" : [{
         "extension" : [{
           "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
-          "valueInteger" : 31
+          "valueInteger" : 33
+        },
+        {
+          "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+          "valueInteger" : 102
+        },
+        {
+          "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+          "valueString" : "InstanceValidator"
+        },
+        {
+          "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+          "valueCode" : "TYPE_SPECIFIC_CHECKS_DT_CANONICAL_RESOLVE"
+        },
+        {
+          "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+          "valueString" : "http://hl7.org/fhir/StructureDefinition/Library|4.0.1"
+        }],
+        "severity" : "information",
+        "code" : "invalid",
+        "details" : {
+          "text" : "A definition could not be found for Canonical URL 'http://snomed.info/sct|http://snomed.info/sct/900000000000207008/version/20260701'"
+        },
+        "expression" : ["Library.relatedArtifact[0].resource"]
+      },
+      {
+        "extension" : [{
+          "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+          "valueInteger" : 38
         },
         {
           "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
@@ -184,7 +92,7 @@
         "severity" : "information",
         "code" : "code-invalid",
         "details" : {
-          "text" : "El valor provisto ('text/cql') no pudo ser validado en ausencia de un servidor terminológico"
+          "text" : "The value provided ('text/cql') could not be validated in the absence of a terminology server"
         },
         "expression" : ["Library.content[0].contentType"]
       }]
@@ -195,15 +103,15 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\PlanDefinition-alergia-medicamento.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/PlanDefinition-alergia-medicamento.json"
       }],
       "issue" : [{
         "extension" : [{
@@ -229,7 +137,7 @@
         "severity" : "warning",
         "code" : "code-invalid",
         "details" : {
-          "text" : "Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
+          "text" : "The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
         },
         "expression" : ["PlanDefinition.action[0].condition[0].expression.language"]
       }]
@@ -240,21 +148,21 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><p>TODO OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>TODO OK</td><td/></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\PlanDefinition-alertas-medicamentos.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/CodeSystem-medicamentos.json"
       }],
       "issue" : [{
         "severity" : "information",
         "code" : "informational",
         "details" : {
-          "text" : "TODO OK"
+          "text" : "All OK"
         }
       }]
     }
@@ -264,15 +172,15 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\PlanDefinition-dosis-medicamento.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/PlanDefinition-interaccion-medicamento.json"
       }],
       "issue" : [{
         "extension" : [{
@@ -298,7 +206,7 @@
         "severity" : "warning",
         "code" : "code-invalid",
         "details" : {
-          "text" : "Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
+          "text" : "The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
         },
         "expression" : ["PlanDefinition.action[0].condition[0].expression.language"]
       }]
@@ -309,15 +217,39 @@
       "resourceType" : "OperationOutcome",
       "text" : {
         "status" : "generated",
-        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>ResultadoOperación </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
       },
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
-        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (4 days old)"
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
       },
       {
         "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
-        "valueString" : "D:\\CCG_IHE\\guias\\alertas-medicamentos\\fhir\\PlanDefinition-interaccion-medicamento.json"
+        "valueString" : "guias/alertas-medicamentos/fhir/ActivityDefinition-dosis-medicamento.json"
+      }],
+      "issue" : [{
+        "severity" : "information",
+        "code" : "informational",
+        "details" : {
+          "text" : "All OK"
+        }
+      }]
+    }
+  },
+  {
+    "resource" : {
+      "resourceType" : "OperationOutcome",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>PlanDefinition.action[0].condition[0].expression.language</td><td>Invalid Code</td><td>The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)</td><td/><td>TerminologyEngine</td></tr></table></div>"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+        "valueString" : "guias/alertas-medicamentos/fhir/PlanDefinition-dosis-medicamento.json"
       }],
       "issue" : [{
         "extension" : [{
@@ -343,9 +275,81 @@
         "severity" : "warning",
         "code" : "code-invalid",
         "details" : {
-          "text" : "Ninguno de los códigos provistos pueden ser validados contra el conjunto de valores máximo http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
+          "text" : "The code provided (text/cql-identifier) could not be validated against the maximum value set http://www.rfc-editor.org/bcp/bcp13.txt(which actually refers to 'MimeType' (http://hl7.org/fhir/ValueSet/mimetypes|4.0.1)), (error = No_Service)"
         },
         "expression" : ["PlanDefinition.action[0].condition[0].expression.language"]
+      }]
+    }
+  },
+  {
+    "resource" : {
+      "resourceType" : "OperationOutcome",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+        "valueString" : "guias/alertas-medicamentos/fhir/ActivityDefinition-alergia-medicamento.json"
+      }],
+      "issue" : [{
+        "severity" : "information",
+        "code" : "informational",
+        "details" : {
+          "text" : "All OK"
+        }
+      }]
+    }
+  },
+  {
+    "resource" : {
+      "resourceType" : "OperationOutcome",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+        "valueString" : "guias/alertas-medicamentos/fhir/PlanDefinition-alertas-medicamentos.json"
+      }],
+      "issue" : [{
+        "severity" : "information",
+        "code" : "informational",
+        "details" : {
+          "text" : "All OK"
+        }
+      }]
+    }
+  },
+  {
+    "resource" : {
+      "resourceType" : "OperationOutcome",
+      "text" : {
+        "status" : "generated",
+        "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><p>All OK</p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td></tr><tr><td>Information</td><td/><td>Informational Note</td><td>All OK</td><td/></tr></table></div>"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+        "valueString" : "FHIR Validation tool Version 7.0.9 (Git# 9fbe4d18dbb8). Built 2026-12-03T04:12:55.30Z (5 days old)"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+        "valueString" : "guias/alertas-medicamentos/fhir/ActivityDefinition-interaccion-medicamento.json"
+      }],
+      "issue" : [{
+        "severity" : "information",
+        "code" : "informational",
+        "details" : {
+          "text" : "All OK"
+        }
       }]
     }
   }]

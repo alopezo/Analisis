@@ -319,7 +319,7 @@ resultados. Casos nuevos:
 | `interaccion-producto-combinado`: 830064001 con warfarina activa | alerta de interaccion |
 
 Resultado: 40 de 40 casos aprobados contra HAPI y a traves del motor; 11 pruebas de
-contrato aprobadas. Con el servicio de terminologia detenido, el motor devuelve 502.
+contrato aprobadas. La [tabla de escenarios](04-escenarios.md) detalla los 40 casos. Con el servicio de terminologia detenido, el motor devuelve 502.
 
 ## Hallazgos
 

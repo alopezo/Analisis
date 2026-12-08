@@ -58,5 +58,6 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
    ([diseno](docs/03-mapeo-snomed.md)).
 
 Pruebas: 40 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
-Excel; once pruebas de contrato de entrada aprobadas. Ver
+Excel; once pruebas de contrato de entrada aprobadas. Ver la
+[tabla de escenarios](docs/04-escenarios.md) y el
 [resumen de evidencia](reportes/resumen.json).

@@ -1,0 +1,114 @@
+# Escenarios de prueba
+
+La guia tiene tres reglas, y cada una es una CARD (PlanDefinition `eca-rule`) del
+protocolo `alertas-medicamentos`:
+
+| Regla | CARD | Expresion CQL | Que evalua |
+| --- | --- | --- | --- |
+| Alergia | `alergia-medicamento` | `Alergia` | El producto propuesto contiene una sustancia subsumida por un alergeno activo del paciente |
+| Dosis | `dosis-medicamento` | `DosisFueraDeRango` | La dosis en mg esta fuera de peso x rango mg/kg del medicamento |
+| Interaccion | `interaccion-medicamento` | `Interaccion` | El producto propuesto y un medicamento activo forman un par de la tabla |
+
+Cada escenario es un pedido `$apply` completo y se evaluan siempre las tres reglas. Las
+columnas Alergia, Dosis e Interaccion muestran el resultado esperado de cada regla;
+**Foco** indica que regla se busca probar. Los datos de cada caso estan en
+`ejemplos/fhir/` y el resultado esperado en `ejemplos/esperados/`.
+
+Todos los medicamentos y alergias estan codificados en SNOMED CT. El CQL no contiene
+ningun codigo de los productos de prueba, solo ECL sobre sustancias: para que un caso
+alerte, el servidor de terminologia tiene que resolver que el producto del paciente
+pertenece al conjunto (ver [el diseno](03-mapeo-snomed.md)).
+
+## Resumen
+
+| Regla | Escenarios con alerta esperada |
+| --- | --- |
+| Alergia | 9 |
+| Dosis | 7 |
+| Interaccion | 11 |
+| Ninguna (sin alerta) | 15 |
+| **Total de escenarios** | **40** |
+
+`multiples-alertas` cuenta en las tres reglas.
+
+## Ejemplos del Excel (20)
+
+Prescripciones de la hoja `Prescripciones` del Excel original. El resultado esperado sale
+de las celdas guardadas en el Excel, que funcionan como oraculo independiente. Las
+categorias de alergia del Excel se codifican como 764146007 |Penicillin|, 372665008
+|Non-steroidal anti-inflammatory agent|, 372788003 |Sulfonamide antibacterial| y
+716186003 |No known allergy|. Dan el mismo resultado que en la version 0.2.4.
+
+| Caso | Foco | Alergia | Dosis | Interaccion | Medicamento propuesto | Alergia registrada | Peso | Dosis | Medicamento activo | Que demuestra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `excel-01` | Las tres | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 716186003 No known allergy | 70 kg | 800 mg | — | Fila 1 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-02` | Alergia | **Alerta** | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 764146007 Penicillin | 65 kg | 1500 mg | — | Fila 2 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-03` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 55 kg | 300 mg | 375383004 Warfarin sodium 6 mg oral tablet | Fila 3 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-04` | Dosis | — | **Alerta** | — | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | 716186003 No known allergy | 80 kg | 2000 mg | — | Fila 4 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-05` | Alergia | **Alerta** | — | — | 409619002 Sulfamethoxazole 100 mg and trimethoprim 20 mg oral tablet | 372788003 Sulfonamide antibacterial | 60 kg | 500 mg | — | Fila 5 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-06` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 90 kg | 500 mg | 318851002 Enalapril maleate 5 mg oral tablet | Fila 6 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-07` | Las tres | — | — | — | 318956006 Losartan potassium 50 mg oral tablet | 716186003 No known allergy | 50 kg | 40 mg | — | Fila 7 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-08` | Alergia | **Alerta** | — | — | 374627000 Diclofenac sodium 50 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 75 kg | 150 mg | — | Fila 8 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-09` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 68 kg | 5 mg | 317307004 Omeprazole 40 mg oral tablet | Fila 9 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-10` | Las tres | — | — | — | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 85 kg | 1200 mg | — | Fila 10 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-11` | Interaccion | — | — | **Alerta** | 376701008 Metformin hydrochloride 1 g oral tablet | 716186003 No known allergy | 45 kg | 600 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Fila 11 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-12` | Alergia | **Alerta** | — | — | 323571002 Ampicillin 500 mg oral capsule | 764146007 Penicillin | 78 kg | 3000 mg | — | Fila 12 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-13` | Dosis | — | **Alerta** | — | 1148505006 Azithromycin 600 mg oral tablet | 716186003 No known allergy | 88 kg | 300 mg | — | Fila 13 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-14` | Las tres | — | — | — | 320822001 Loratadine 10 mg oral tablet | 716186003 No known allergy | 58 kg | 10 mg | — | Fila 14 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-15` | Dosis | — | **Alerta** | — | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 25 kg | 300 mg | — | Fila 15 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-16` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 716186003 No known allergy | 82 kg | 500 mg | 318956006 Losartan potassium 50 mg oral tablet | Fila 16 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-17` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 63 kg | 6 mg | 1148505006 Azithromycin 600 mg oral tablet | Fila 17 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-18` | Las tres | — | — | — | 318851002 Enalapril maleate 5 mg oral tablet | 716186003 No known allergy | 95 kg | 30 mg | — | Fila 18 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-19` | Las tres | — | — | — | 1172863005 Acetaminophen 1 g oral tablet | 372788003 Sulfonamide antibacterial | 40 kg | 500 mg | — | Fila 19 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+| `excel-20` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 716186003 No known allergy | 72 kg | 4 mg | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | Fila 20 de la hoja Prescripciones; resultado tomado de las celdas del Excel. |
+
+## Casos base (9)
+
+Casos de borde de la version 0.2.4, regenerados con SNOMED CT.
+
+| Caso | Foco | Alergia | Dosis | Interaccion | Medicamento propuesto | Alergia registrada | Peso | Dosis | Medicamento activo | Que demuestra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alergia-positiva` | Alergia | **Alerta** | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 764146007 Penicillin | 70 kg | 1500 mg | — | Alergia a la clase penicilina y un comprimido de amoxicilina: el producto se resuelve a su ingrediente y la amoxicilina esta bajo penicilina. |
+| `negativo` | Las tres | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 1500 mg | — | Alergia a AINE, amoxicilina en rango y sin medicamentos activos: ninguna regla se dispara. |
+| `dosis-positiva` | Dosis | — | **Alerta** | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 5000 mg | — | Amoxicilina por encima del maximo (70 kg x 40 mg/kg = 2800 mg). |
+| `dosis-minima` | Dosis | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 1400 mg | — | Limite inferior inclusivo (70 x 20 = 1400 mg): sin alerta. |
+| `dosis-maxima` | Dosis | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 2800 mg | — | Limite superior inclusivo (2800 mg): sin alerta. |
+| `dosis-baja` | Dosis | — | **Alerta** | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 1399 mg | — | Un mg por debajo del minimo: alerta. |
+| `interaccion-positiva` | Interaccion | — | — | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 764146007 Penicillin | 70 kg | 500 mg | 375383004 Warfarin sodium 6 mg oral tablet | Ibuprofeno propuesto con warfarina sodica activa: la sal entra en el conjunto de warfarina por Is modification of. |
+| `interaccion-inversa` | Interaccion | — | — | **Alerta** | 375383004 Warfarin sodium 6 mg oral tablet | 764146007 Penicillin | 70 kg | 7 mg | 370192006 Ibuprofen 100 mg oral tablet | El mismo par en el otro sentido: warfarina sodica propuesta con ibuprofeno activo. |
+| `multiples-alertas` | Las tres | **Alerta** | **Alerta** | **Alerta** | 370192006 Ibuprofen 100 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 5000 mg | 375383004 Warfarin sodium 6 mg oral tablet | Alergia a AINE con ibuprofeno, dosis excesiva y warfarina activa: las tres reglas en un mismo pedido. |
+
+## Casos SNOMED CT (11)
+
+Casos agregados en la version 0.3.0. Casi todos dependen de la jerarquia de SNOMED CT y
+no podrian resolverse con codigos locales; `alergia-refutada`, `sin-alergias` y
+`sin-peso` prueban el principio de validacion.
+
+| Caso | Foco | Alergia | Dosis | Interaccion | Medicamento propuesto | Alergia registrada | Peso | Dosis | Medicamento activo | Que demuestra |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `alergia-hallazgo` | Alergia | **Alerta** | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 91936005 Allergy to penicillin | 70 kg | 1500 mg | — | La alergia esta registrada como hallazgo; la ECL obtiene la sustancia por su agente causal (246075003). |
+| `alergia-producto` | Alergia | **Alerta** | — | — | 1231362003 Amoxicillin 400 mg and clavulanic acid (as clavulanate potassium) 57 mg oral tablet | 1148481002 Amoxicillin 200 mg oral tablet | 70 kg | 1500 mg | — | La alergia esta registrada como un producto (CD de amoxicilina) y se prescribe otro producto (amoxicilina + clavulanico): coinciden solo por el ingrediente. |
+| `alergia-sin-reactividad-cruzada` | Alergia | — | — | — | 323571002 Ampicillin 500 mg oral capsule | 372687004 Amoxicillin | 70 kg | 2000 mg | — | Alergia a amoxicilina y ampicilina: la subsuncion tiene direccion y no se asume reactividad cruzada fuera de la jerarquia. |
+| `alergia-via-local` | Alergia | — | — | — | 785159004 Penicillin V potassium 3 mg/mL eye solution | 764146007 Penicillin | 70 kg | 1 mg | — | Colirio de penicilina V con alergia a penicilina: la forma ocular (411116001) esta excluida por la politica de vias. |
+| `alergia-refutada` | Alergia | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 764146007 Penicillin (refutada) | 70 kg | 1500 mg | — | Control: una alergia con verificationStatus refuted no cuenta. |
+| `alergia-ciprofloxacino` | Alergia | **Alerta** | — | — | 783331005 Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet | 372840008 Ciprofloxacin | 70 kg | 1000 mg | — | Alergia que no tenia categoria en el Excel: con subsuncion cualquier sustancia funciona. |
+| `sin-alergias` | Alergia | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | sin registro | 70 kg | 1500 mg | — | Sin AllergyIntolerance: no hay alerta y el motor no responde 422 (si no hay informacion, no hay alerta). |
+| `sin-peso` | Dosis | — | — | — | 1148481002 Amoxicillin 200 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | sin registro | 5000 mg | — | Sin peso y con dosis alta: la regla de dosis no se evalua y no hay 422. |
+| `fuera-de-la-guia` | Las tres | — | — | — | 783049000 Amlodipine (as amlodipine besylate) 5 mg oral tablet | 764146007 Penicillin | 70 kg | 5 mg | 375383004 Warfarin sodium 6 mg oral tablet | Amlodipina, producto real fuera de los conjuntos de la guia, con warfarina activa: ninguna regla se dispara y no hay 422. |
+| `dosis-producto-combinado` | Dosis | — | **Alerta** | — | 1231362003 Amoxicillin 400 mg and clavulanic acid (as clavulanate potassium) 57 mg oral tablet | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 5000 mg | — | Amoxicilina + clavulanico entra en la fila de rangos de la amoxicilina por su ingrediente: 5000 mg supera 2800 mg. |
+| `interaccion-producto-combinado` | Interaccion | — | — | **Alerta** | 830064001 Amoxicillin and omeprazole and rifabutin only product | 372665008 Non-steroidal anti-inflammatory agent | 70 kg | 1500 mg | 375383004 Warfarin sodium 6 mg oral tablet | Producto de tres ingredientes (amoxicilina + omeprazol + rifabutina) con warfarina activa: cae en los pares warfarina-amoxicilina y warfarina-omeprazol. |
+
+## Pruebas de contrato
+
+Ademas, `scripts/contexto.test.mjs` tiene once pruebas del contrato de entrada del motor,
+sin ejecutar reglas:
+
+| Resultado | Caso |
+| --- | --- |
+| Acepta | contexto completo; sin alergias registradas; sin peso; medicamento fuera de la guia; con `terminologyEndpoint` |
+| Rechaza (422) | peso cero; peso en libras; dosis en gramos; datos de otro paciente; alergia de otro paciente; propuesta duplicada |
+
+## Como ejecutar
+
+Ver [el manual de ejecucion](02-ejecucion.md): `node scripts/probar-hapi.mjs` contra HAPI
+y con `APPLY_BASE=http://localhost:8090/fhir` a traves del motor.

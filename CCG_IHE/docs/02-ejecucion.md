@@ -62,6 +62,7 @@ de SNOMED CT (alergia como hallazgo o producto, sin reactividad cruzada, via de
 uso local, alergia refutada, productos combinados, datos ausentes y un producto
 fuera de la guia). Ademas, once pruebas locales comprueban el contrato de entrada:
 se aceptan datos ausentes y se rechazan los datos mal formados o inconsistentes.
+Ver la [tabla de escenarios](04-escenarios.md) con la regla que prueba cada caso.
 
 ## Terminologia SNOMED CT
 

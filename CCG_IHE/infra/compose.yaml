@@ -6,6 +6,7 @@ services:
     command: ["node", "motor/servidor.mjs"]
     environment:
       HAPI_BASE: http://hapi:8080/fhir
+      TERMINOLOGY_ENDPOINT: http://terminologia:8099/fhir
       HOST: 0.0.0.0
     ports:
       - "127.0.0.1:8090:8090"
@@ -14,6 +15,19 @@ services:
       - ../reportes:/workspace/reportes
     depends_on:
       - hapi
+      - terminologia
+  terminologia:
+    image: node@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+    working_dir: /workspace
+    command: ["node", "terminologia/servidor.mjs"]
+    environment:
+      TX_BASE: ${TX_BASE:-https://implementation-demo.snomedtools.org/fhir}
+      SNOMED_VERSION: ${SNOMED_VERSION:-http://snomed.info/sct/900000000000207008/version/20260701}
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8099:8099"
+    volumes:
+      - ../terminologia:/workspace/terminologia:ro
   hapi:
     image: hapiproject/hapi@sha256:08afec00897a5813b165ff2e8b03ca075986493518bd7a279b9f7c0b89de152f
     ports:

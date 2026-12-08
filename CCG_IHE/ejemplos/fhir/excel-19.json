@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "sulfas"
+                    "system": "http://snomed.info/sct",
+                    "code": "372788003",
+                    "display": "Sulfonamide antibacterial"
                   }
                 ]
               },
@@ -110,6 +111,11 @@
               "intent": "proposal",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1172863005",
+                    "display": "Acetaminophen 1 g oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "paracetamol"

@@ -1,0 +1,147 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/alergia-via-local"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/alergia-via-local"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/alergia-via-local",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "alergia-via-local",
+              "name": [
+                {
+                  "text": "Paciente sintetico alergia-via-local"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/alergia-via-local",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "alergia-via-local",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/alergia-via-local"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/alergia-via-local",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "alergia-via-local",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "764146007",
+                    "display": "Penicillin"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/alergia-via-local"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/alergia-via-local",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "alergia-via-local",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-via-local"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/alergia-via-local",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "alergia-via-local",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "785159004",
+                    "display": "Penicillin V potassium 3 mg/mL eye solution"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-via-local"
+              },
+              "encounter": {
+                "reference": "Encounter/alergia-via-local"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

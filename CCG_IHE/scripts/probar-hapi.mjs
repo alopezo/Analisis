@@ -7,6 +7,11 @@ const applyBase = process.env.APPLY_BASE || base;
 const prefix = process.env.APPLY_BASE ? 'motor-' : 'hapi-';
 const guideDir = process.env.GUIDE_DIR || path.join(root, 'guias/alertas-medicamentos/fhir');
 const report = path.join(root, 'reportes');
+// Al llamar a HAPI directamente, el cliente aporta el terminologyEndpoint (direccion vista desde HAPI).
+// A traves del motor, lo agrega el motor.
+const terminologia = process.env.TERMINOLOGY_ENDPOINT || 'http://terminologia:8099/fhir';
+const endpoint = {resourceType:'Endpoint', status:'active', connectionType:{system:'http://terminology.hl7.org/CodeSystem/endpoint-connection-type', code:'hl7-fhir-rest'},
+  payloadType:[{text:'FHIR'}], address:terminologia};
 await fs.mkdir(report, {recursive: true});
 async function save(name, obj) { await fs.writeFile(path.join(report, name), JSON.stringify(obj, null, 2)); }
 async function request(url, method = 'GET', body) {
@@ -38,6 +43,7 @@ function collect(value, type, found = []) {
 }
 for (const name of (await fs.readdir(path.join(root,'ejemplos/fhir'))).filter(n=>n.endsWith('.json'))) {
   const input = JSON.parse(await fs.readFile(path.join(root,'ejemplos/fhir',name),'utf8'));
+  if (!process.env.APPLY_BASE) input.parameter.push({name:'terminologyEndpoint', resource:endpoint});
   const expected = JSON.parse(await fs.readFile(path.join(root,'ejemplos/esperados',name),'utf8')).cards;
   const operation = process.env.APPLY_OPERATION || '$apply';
   const result = await request(applyBase + '/PlanDefinition/alertas-medicamentos/' + operation,'POST',input);

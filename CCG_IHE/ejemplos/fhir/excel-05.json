@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "sulfas"
+                    "system": "http://snomed.info/sct",
+                    "code": "372788003",
+                    "display": "Sulfonamide antibacterial"
                   }
                 ]
               },
@@ -110,6 +111,11 @@
               "intent": "proposal",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "409619002",
+                    "display": "Sulfamethoxazole 100 mg and trimethoprim 20 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "trimetoprima-sulfametoxazol"

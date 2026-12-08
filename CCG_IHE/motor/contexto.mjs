@@ -1,4 +1,8 @@
-export function validarContexto(parameters, catalogo) {
+// Validacion estructural del contexto de $apply.
+// Principio: si no hay informacion no hay alerta. Un dato ausente (alergias, peso, dosis) no se
+// rechaza: la regla correspondiente no se dispara. Se rechazan solo pedidos mal formados o
+// inconsistentes, y datos presentes con unidades o valores invalidos.
+export function validarContexto(parameters) {
   if(parameters?.resourceType !== 'Parameters') throw Error('Se requiere Parameters FHIR R4');
   const values = parameters.parameter || [];
   const one = name => {const p=values.filter(p=>p.name===name); if(p.length!==1) throw Error('Parametro requerido una vez: '+name); return p[0];};
@@ -12,23 +16,18 @@ export function validarContexto(parameters, catalogo) {
   for(const r of resources.filter(r=>['MedicationRequest','Observation'].includes(r?.resourceType))) {
     if(r.subject?.reference!==subject) throw Error('El contexto contiene datos de otro paciente');
   }
+  for(const a of resources.filter(r=>r?.resourceType==='AllergyIntolerance')) {
+    if(a.patient?.reference!==subject) throw Error('Alergia de otro paciente');
+  }
   const proposals=resources.filter(r=>r?.resourceType==='MedicationRequest' && r.status==='draft' && r.intent==='proposal');
   if(proposals.length!==1) throw Error('Se requiere exactamente una prescripcion propuesta');
   const proposal=proposals[0];
   if(proposal.encounter?.reference!==encounter) throw Error('Prescripcion de otro encuentro');
-  const drug=proposal.medicationCodeableConcept?.coding?.find(c=>c.system==='https://example.org/ccg/CodeSystem/medicamentos')?.code;
-  if(!catalogo.medicamentos.some(m=>m.codigo===drug)) throw Error('Medicamento fuera del catalogo');
   const dose=proposal.dosageInstruction?.[0]?.doseAndRate?.[0]?.doseQuantity;
-  if(!Number.isFinite(dose?.value) || dose.value<=0 || dose.system!=='http://unitsofmeasure.org' || dose.code!=='mg') throw Error('Dosis requerida, positiva y en mg UCUM');
+  if(dose && (!Number.isFinite(dose.value) || dose.value<=0 || dose.system!=='http://unitsofmeasure.org' || dose.code!=='mg')) throw Error('Dosis presente: debe ser positiva y en mg UCUM');
   const weights=resources.filter(r=>r?.resourceType==='Observation' && r.code?.coding?.some(c=>c.system==='http://loinc.org' && c.code==='29463-7'));
-  if(weights.length!==1) throw Error('Se requiere exactamente un peso');
-  const weight=weights[0].valueQuantity;
-  if(!Number.isFinite(weight?.value) || weight.value<=0 || weight.system!=='http://unitsofmeasure.org' || weight.code!=='kg') throw Error('Peso requerido, positivo y en kg UCUM');
-  const allergies=resources.filter(r=>r?.resourceType==='AllergyIntolerance');
-  if(!allergies.length) throw Error('Alergias desconocidas: se requiere informacion explicita');
-  for(const a of allergies) {
-    if(a.patient?.reference!==subject) throw Error('Alergia de otro paciente');
-    if(!a.code?.coding?.some(c=>c.system==='https://example.org/ccg/CodeSystem/categorias-alergia' && ['penicilina','aines','sulfas','ninguna'].includes(c.code))) throw Error('Categoria de alergia desconocida');
-  }
+  if(weights.length>1) throw Error('Se admite como maximo un peso');
+  const weight=weights[0]?.valueQuantity;
+  if(weights.length && (!Number.isFinite(weight?.value) || weight.value<=0 || weight.system!=='http://unitsofmeasure.org' || weight.code!=='kg')) throw Error('Peso presente: debe ser positivo y en kg UCUM');
   return {subject,encounter};
 }

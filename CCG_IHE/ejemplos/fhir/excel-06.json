@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "ninguna"
+                    "system": "http://snomed.info/sct",
+                    "code": "716186003",
+                    "display": "No known allergy"
                   }
                 ]
               },
@@ -111,6 +112,11 @@
               "medicationCodeableConcept": {
                 "coding": [
                   {
+                    "system": "http://snomed.info/sct",
+                    "code": "370192006",
+                    "display": "Ibuprofen 100 mg oral tablet"
+                  },
+                  {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "ibuprofeno"
                   }
@@ -147,6 +153,11 @@
               "intent": "order",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "318851002",
+                    "display": "Enalapril maleate 5 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "enalapril"

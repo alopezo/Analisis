@@ -1,5 +1,31 @@
 [
   {
+    "caso": "alergia-ciprofloxacino.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "alergia-hallazgo.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
     "caso": "alergia-positiva.json",
     "status": 200,
     "expected": [
@@ -8,6 +34,46 @@
     "actual": [
       "alergia-medicamento"
     ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "alergia-producto.json",
+    "status": 200,
+    "expected": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "alergia-refutada.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "alergia-sin-reactividad-cruzada.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "alergia-via-local.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
     "errors": [],
     "ok": true,
     "responseType": "Bundle"
@@ -45,6 +111,19 @@
   },
   {
     "caso": "dosis-positiva.json",
+    "status": 200,
+    "expected": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "dosis-producto-combinado.json",
     "status": 200,
     "expected": [
       "dosis-medicamento"
@@ -293,6 +372,15 @@
     "responseType": "Bundle"
   },
   {
+    "caso": "fuera-de-la-guia.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
     "caso": "interaccion-inversa.json",
     "status": 200,
     "expected": [
@@ -307,6 +395,19 @@
   },
   {
     "caso": "interaccion-positiva.json",
+    "status": 200,
+    "expected": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "interaccion-producto-combinado.json",
     "status": 200,
     "expected": [
       "interaccion-medicamento"
@@ -337,6 +438,24 @@
   },
   {
     "caso": "negativo.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "sin-alergias.json",
+    "status": 200,
+    "expected": [],
+    "actual": [],
+    "errors": [],
+    "ok": true,
+    "responseType": "Bundle"
+  },
+  {
+    "caso": "sin-peso.json",
     "status": 200,
     "expected": [],
     "actual": [],

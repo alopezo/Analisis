@@ -1,0 +1,126 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/sin-peso"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/sin-peso"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/sin-peso",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "sin-peso",
+              "name": [
+                {
+                  "text": "Paciente sintetico sin-peso"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/sin-peso",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "sin-peso",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/sin-peso"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/sin-peso",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "sin-peso",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "372665008",
+                    "display": "Non-steroidal anti-inflammatory agent"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/sin-peso"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/sin-peso",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "sin-peso",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1148481002",
+                    "display": "Amoxicillin 200 mg oral tablet"
+                  },
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "amoxicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/sin-peso"
+              },
+              "encounter": {
+                "reference": "Encounter/sin-peso"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 5000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

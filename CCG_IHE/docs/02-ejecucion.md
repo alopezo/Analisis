@@ -6,6 +6,7 @@
 | --- | --- |
 | `http://localhost:8080/fhir` | HAPI FHIR R4 y Clinical Reasoning habilitado |
 | `http://localhost:8090/fhir` | Interfaz didactica de Apply Guideline |
+| `http://localhost:8099/fhir` | Fachada de terminologia SNOMED CT para el CQL |
 | `http://localhost:4873` | Registro NPM Verdaccio aislado |
 
 Las imagenes se fijan por digest en `infra/compose.yaml`. El registro permite
@@ -22,7 +23,9 @@ flowchart LR
   Registro -->|QRPH-62: npm install| Cliente
   Cliente -->|Carga de artefactos| HAPI[HAPI FHIR y CQL]
   Contexto[Contexto FHIR del paciente] -->|Apply Guideline| Motor[Interfaz didactica]
-  Motor -->|r5.apply| HAPI
+  Motor -->|r5.apply + terminologyEndpoint| HAPI
+  HAPI -->|ValueSet?url=ECL| Terminologia[Fachada de terminologia]
+  Terminologia -->|ValueSet/$expand| Snowstorm[SnowstormX SNOMED CT]
   HAPI -->|Resultado de evaluacion| Motor
   Motor --> Bundle[Bundle de recomendaciones]
 ```
@@ -53,10 +56,27 @@ Los informes quedan en `reportes/resultados-hapi.json` y
 `reportes/resultados-motor.json`. Cada peticion tiene una respuesta completa
 con prefijos `hapi-apply-` y `motor-apply-`.
 
-La suite contiene 29 escenarios: los 20 ejemplos del Excel, cuyos resultados
-esperados se toman de sus celdas guardadas, y nueve casos adicionales. Ademas,
-ocho pruebas locales comprueban el contrato de entrada y el rechazo de datos
-incompletos o inconsistentes.
+La suite contiene 40 escenarios: los 20 ejemplos del Excel, cuyos resultados
+esperados se toman de sus celdas guardadas, nueve casos adicionales y once casos
+de SNOMED CT (alergia como hallazgo o producto, sin reactividad cruzada, via de
+uso local, alergia refutada, productos combinados, datos ausentes y un producto
+fuera de la guia). Ademas, once pruebas locales comprueban el contrato de entrada:
+se aceptan datos ausentes y se rechazan los datos mal formados o inconsistentes.
+
+## Terminologia SNOMED CT
+
+El CQL define los conjuntos de productos con ECL (ValueSets implicitos
+`http://snomed.info/sct?fhir_vs=ecl/...`), incluso a partir del alergeno del
+paciente. HAPI los resuelve en el servidor indicado en el parametro
+`terminologyEndpoint` de `$apply`: el motor lo agrega con `TERMINOLOGY_ENDPOINT` y
+`probar-hapi.mjs` lo agrega al llamar a HAPI directamente.
+
+El servicio `terminologia` responde la busqueda por URL que hace Clinical Reasoning
+y devuelve el ValueSet ya expandido desde SnowstormX (`TX_BASE`), con la version
+fijada en `SNOMED_VERSION` (por defecto, Edicion Internacional 20260701). Requiere
+acceso a Internet. HAPI conserva las expansiones en cache entre peticiones. Si el
+servidor de terminologia no responde, el motor devuelve 502: nunca "sin alerta".
+Ver [el diseno](03-mapeo-snomed.md).
 
 ## Repetir una peticion manualmente
 
@@ -91,7 +111,7 @@ Usa `--ignore-scripts`. El token didactico es solo un marcador que exige el clie
 NPM; no es una credencial de una cuenta ni autoriza un servicio externo.
 Publicacion y busqueda requieren que el registro haya terminado de arrancar.
 
-Ultima version verificada en esta etapa: `org.example.ccg.alertas@0.2.4`.
+Ultima version verificada en esta etapa: `org.example.ccg.alertas@0.3.0`.
 No se asigna una licencia abierta a los datos originales: el paquete del
 prototipo usa `UNLICENSED`. Las dependencias oficiales conservan sus manifiestos.
 

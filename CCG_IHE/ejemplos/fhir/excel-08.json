@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "aines"
+                    "system": "http://snomed.info/sct",
+                    "code": "372665008",
+                    "display": "Non-steroidal anti-inflammatory agent"
                   }
                 ]
               },
@@ -110,6 +111,11 @@
               "intent": "proposal",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "374627000",
+                    "display": "Diclofenac sodium 50 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "diclofenaco"

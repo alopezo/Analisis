@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "aines"
+                    "system": "http://snomed.info/sct",
+                    "code": "372665008",
+                    "display": "Non-steroidal anti-inflammatory agent"
                   }
                 ]
               },
@@ -110,6 +111,11 @@
               "intent": "proposal",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1148481002",
+                    "display": "Amoxicillin 200 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "amoxicilina"

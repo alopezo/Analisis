@@ -1,0 +1,77 @@
+// Fachada de terminologia para el motor CQL de HAPI.
+// El TerminologyProvider de Clinical Reasoning resuelve `in` buscando el ValueSet por URL
+// en el terminologyEndpoint y usando su expansion. Esta fachada responde esa busqueda para
+// ValueSets implicitos de SNOMED CT (http://snomed.info/sct?fhir_vs=...) expandiendolos en
+// un servidor de terminologia externo, y devuelve el ValueSet con la expansion incluida.
+// Se incluye la expansion en la busqueda porque en cqf-fhir-utility 4.16 el invoke de
+// instancia de ProxyRepository no esta implementado y el $expand remoto nunca se envia.
+import http from 'node:http';
+
+const tx = process.env.TX_BASE || 'https://implementation-demo.snomedtools.org/fhir';
+const systemVersion = process.env.SNOMED_VERSION || '';
+const ttl = Number(process.env.CACHE_TTL_SECONDS || 3600) * 1000;
+const pagina = 1000;
+const cache = new Map();
+
+const outcome = (code, message) => ({resourceType: 'OperationOutcome', issue: [{severity: 'error', code, diagnostics: message}]});
+const implicito = url => typeof url === 'string' && url.startsWith('http://snomed.info/sct') && url.includes('?fhir_vs');
+// Escape de parametros de busqueda FHIR: HAPI envia las comas de la ECL como "\,".
+const desescapar = value => value.replace(/\\([,|$\\])/g, '$1');
+const idPara = url => 'sct-' + Buffer.from(url).toString('base64url').slice(-48).replace(/[^A-Za-z0-9-]/g, '-');
+
+async function expandir(url) {
+  const guardado = cache.get(url);
+  if (guardado && Date.now() - guardado.time < ttl) return guardado.expansion;
+  const contains = [];
+  let total = 0, version;
+  do {
+    const query = new URLSearchParams({url, count: String(pagina), offset: String(contains.length)});
+    if (systemVersion) query.set('system-version', systemVersion.includes('|') ? systemVersion : 'http://snomed.info/sct|' + systemVersion);
+    const r = await fetch(`${tx}/ValueSet/$expand?${query}`, {
+      headers: {Accept: 'application/fhir+json', 'Accept-Language': 'en'}, signal: AbortSignal.timeout(60000)});
+    const vs = await r.json();
+    if (!r.ok || !vs.expansion) throw Error(`El servidor de terminologia respondio ${r.status}: ${JSON.stringify(vs).slice(0, 300)}`);
+    total = vs.expansion.total ?? 0;
+    version ??= vs.expansion.parameter?.find(p => p.name === 'version')?.valueUri;
+    const nuevos = vs.expansion.contains ?? [];
+    contains.push(...nuevos);
+    if (!nuevos.length) break;
+  } while (contains.length < total);
+  // Clinical Reasoning trata una expansion sin codigos como inexistente y falla al intentar el
+  // $expand. Para un conjunto vacio (por ejemplo, el alergeno "No known allergy") se devuelve un
+  // marcador de otro sistema de codigos, que nunca coincide con un codigo SNOMED CT.
+  const codigos = contains.length ? contains.map(({system, code, display}) => ({system, code, display}))
+    : [{system: 'urn:ietf:rfc:3986', code: 'urn:ccg:expansion-vacia', display: 'Expansion vacia'}];
+  const expansion = {timestamp: new Date().toISOString(), total, parameter: version ? [{name: 'version', valueUri: version}] : [], contains: codigos};
+  cache.set(url, {time: Date.now(), expansion});
+  return expansion;
+}
+
+const valueSet = (url, expansion) => ({resourceType: 'ValueSet', id: idPara(url), url, status: 'active', expansion});
+
+const server = http.createServer(async (req, res) => {
+  const send = (status, data) => {res.writeHead(status, {'Content-Type': 'application/fhir+json'}); res.end(JSON.stringify(data));};
+  const u = new URL(req.url, 'http://localhost');
+  const ruta = u.pathname.replace(/^\/fhir/, '');
+  try {
+    if (ruta === '/health') return send(200, {status: 'ok', tx, systemVersion: systemVersion || null, cache: cache.size});
+    if (ruta === '/metadata') return send(200, {resourceType: 'CapabilityStatement', status: 'active', date: '2026-12-08', kind: 'instance',
+      fhirVersion: '4.0.1', format: ['json'], rest: [{mode: 'server', resource: [{type: 'ValueSet', interaction: [{code: 'search-type'}],
+        searchParam: [{name: 'url', type: 'uri'}], operation: [{name: 'expand', definition: 'http://hl7.org/fhir/OperationDefinition/ValueSet-expand'}]}]}]});
+    if (ruta === '/ValueSet' && req.method === 'GET') {
+      const url = u.searchParams.has('url') ? desescapar(u.searchParams.get('url')) : null;
+      if (!implicito(url)) return send(200, {resourceType: 'Bundle', type: 'searchset', total: 0, entry: []});
+      const vs = valueSet(url, await expandir(url));
+      return send(200, {resourceType: 'Bundle', type: 'searchset', total: 1, entry: [{resource: vs, search: {mode: 'match'}}]});
+    }
+    if (ruta === '/ValueSet/$expand') {
+      const url = u.searchParams.get('url');
+      if (!implicito(url)) return send(400, outcome('not-supported', 'Solo ValueSets implicitos de SNOMED CT'));
+      return send(200, valueSet(url, await expandir(url)));
+    }
+    send(404, outcome('not-supported', 'Ruta no soportada: ' + ruta));
+  } catch (e) {
+    send(502, outcome('exception', e.message));
+  }
+});
+server.listen(Number(process.env.PORT || 8099), process.env.HOST || '127.0.0.1', () => console.log('Fachada de terminologia escuchando, tx=' + tx));

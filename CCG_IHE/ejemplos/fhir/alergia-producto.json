@@ -1,0 +1,147 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/alergia-producto"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/alergia-producto"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/alergia-producto",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "alergia-producto",
+              "name": [
+                {
+                  "text": "Paciente sintetico alergia-producto"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/alergia-producto",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "alergia-producto",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/alergia-producto"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/alergia-producto",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "alergia-producto",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1148481002",
+                    "display": "Amoxicillin 200 mg oral tablet"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/alergia-producto"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/alergia-producto",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "alergia-producto",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-producto"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/alergia-producto",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "alergia-producto",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1231362003",
+                    "display": "Amoxicillin 400 mg and clavulanic acid (as clavulanate potassium) 57 mg oral tablet"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-producto"
+              },
+              "encounter": {
+                "reference": "Encounter/alergia-producto"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1500,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

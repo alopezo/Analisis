@@ -1,0 +1,151 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/alergia-ciprofloxacino"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/alergia-ciprofloxacino"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/alergia-ciprofloxacino",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "alergia-ciprofloxacino",
+              "name": [
+                {
+                  "text": "Paciente sintetico alergia-ciprofloxacino"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/alergia-ciprofloxacino",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "alergia-ciprofloxacino",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/alergia-ciprofloxacino"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/alergia-ciprofloxacino",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "alergia-ciprofloxacino",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "372840008",
+                    "display": "Ciprofloxacin"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/alergia-ciprofloxacino"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/alergia-ciprofloxacino",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "alergia-ciprofloxacino",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-ciprofloxacino"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/alergia-ciprofloxacino",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "alergia-ciprofloxacino",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "783331005",
+                    "display": "Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet"
+                  },
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "ciprofloxacino"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-ciprofloxacino"
+              },
+              "encounter": {
+                "reference": "Encounter/alergia-ciprofloxacino"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "id": "alertas-medicamentos",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "uso": "didactico",
   "fuente": "datos/cdss_farmacia_excel.xlsx",
   "medicamentos": [
@@ -120,7 +120,7 @@
   "reglas": [
     {
       "id": "alergia-medicamento",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "estado": "draft",
       "codigoAlerta": "ALERGIA_MEDICAMENTO",
       "expresion": "Alergia",
@@ -129,7 +129,7 @@
     },
     {
       "id": "dosis-medicamento",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "estado": "draft",
       "codigoAlerta": "DOSIS_MEDICAMENTO",
       "expresion": "DosisFueraDeRango",
@@ -138,7 +138,7 @@
     },
     {
       "id": "interaccion-medicamento",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "estado": "draft",
       "codigoAlerta": "INTERACCION_MEDICAMENTO",
       "expresion": "Interaccion",
@@ -204,5 +204,7 @@
       "origen": "Interacciones!A9:E9"
     }
   ],
-  "fuenteSha256": "a36f7ebd35670fbb99d7a2ced84c062991f53ad39a1c6bfb0d8ef20a1ed8181e"
+  "fuenteSha256": "a36f7ebd35670fbb99d7a2ced84c062991f53ad39a1c6bfb0d8ef20a1ed8181e",
+  "terminologia": "snomed.json",
+  "notaCategoriaAlergia": "Dato de origen del Excel; la regla de alergia usa subsuncion en SNOMED CT"
 }

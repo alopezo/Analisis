@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "ninguna"
+                    "system": "http://snomed.info/sct",
+                    "code": "716186003",
+                    "display": "No known allergy"
                   }
                 ]
               },
@@ -111,6 +112,11 @@
               "medicationCodeableConcept": {
                 "coding": [
                   {
+                    "system": "http://snomed.info/sct",
+                    "code": "375383004",
+                    "display": "Warfarin sodium 6 mg oral tablet"
+                  },
+                  {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "warfarina"
                   }
@@ -147,6 +153,11 @@
               "intent": "order",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "783331005",
+                    "display": "Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "ciprofloxacino"

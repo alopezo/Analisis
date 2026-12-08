@@ -2,16 +2,16 @@
   "resourceType": "ImplementationGuide",
   "id": "alertas-medicamentos",
   "url": "https://example.org/ccg/ImplementationGuide/alertas-medicamentos",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "name": "AlertasMedicamentosIG",
   "title": "Paquete didactico de alertas",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "publisher": "CCG IHE - prototipo didactico",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Paquete didactico de alertas</p><p>Version 0.2.4. Borrador didactico; datos ficticios.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Paquete didactico de alertas</p><p>Version 0.3.0. Borrador didactico; datos ficticios.</p></div>"
   },
   "packageId": "org.example.ccg.alertas",
   "license": "not-open-source",

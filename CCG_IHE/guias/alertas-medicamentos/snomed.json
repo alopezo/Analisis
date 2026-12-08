@@ -1,0 +1,42 @@
+{
+  "descripcion": "Correspondencia de los codigos locales del Excel con SNOMED CT. Verificada contra SnowstormX, Edicion Internacional 20260701.",
+  "sistema": "http://snomed.info/sct",
+  "version": "http://snomed.info/sct/900000000000207008/version/20260701",
+  "medicamentos": {
+    "amoxicilina": {"sustancias": [["372687004", "Amoxicillin"]], "productoPrueba": ["1148481002", "Amoxicillin 200 mg oral tablet"]},
+    "ampicilina": {"sustancias": [["387170002", "Ampicillin"]], "productoPrueba": ["323571002", "Ampicillin 500 mg oral capsule"]},
+    "trimetoprima-sulfametoxazol": {"sustancias": [["363528007", "Sulfamethoxazole"], ["387179001", "Trimethoprim"]], "productoPrueba": ["409619002", "Sulfamethoxazole 100 mg and trimethoprim 20 mg oral tablet"]},
+    "ibuprofeno": {"sustancias": [["387207008", "Ibuprofen"]], "productoPrueba": ["370192006", "Ibuprofen 100 mg oral tablet"]},
+    "diclofenaco": {"sustancias": [["7034005", "Diclofenac"]], "productoPrueba": ["374627000", "Diclofenac sodium 50 mg oral tablet"]},
+    "paracetamol": {"sustancias": [["387517004", "Paracetamol"]], "productoPrueba": ["1172863005", "Acetaminophen 1 g oral tablet"]},
+    "warfarina": {"sustancias": [["372756006", "Warfarin"]], "productoPrueba": ["375383004", "Warfarin sodium 6 mg oral tablet"]},
+    "enalapril": {"sustancias": [["372658000", "Enalapril"]], "productoPrueba": ["318851002", "Enalapril maleate 5 mg oral tablet"]},
+    "metformina": {"sustancias": [["372567009", "Metformin"]], "productoPrueba": ["376701008", "Metformin hydrochloride 1 g oral tablet"]},
+    "omeprazol": {"sustancias": [["387137007", "Omeprazole"]], "productoPrueba": ["317307004", "Omeprazole 40 mg oral tablet"]},
+    "losartan": {"sustancias": [["373567002", "Losartan"]], "productoPrueba": ["318956006", "Losartan potassium 50 mg oral tablet"]},
+    "ciprofloxacino": {"sustancias": [["372840008", "Ciprofloxacin"]], "productoPrueba": ["783331005", "Ciprofloxacin (as ciprofloxacin hydrochloride) 750 mg oral tablet"]},
+    "azitromicina": {"sustancias": [["387531004", "Azithromycin"]], "productoPrueba": ["1148505006", "Azithromycin 600 mg oral tablet"]},
+    "loratadina": {"sustancias": [["386884002", "Loratadine"]], "productoPrueba": ["320822001", "Loratadine 10 mg oral tablet"]}
+  },
+  "alergias": {
+    "penicilina": ["764146007", "Penicillin"],
+    "aines": ["372665008", "Non-steroidal anti-inflammatory agent"],
+    "sulfas": ["372788003", "Sulfonamide antibacterial"],
+    "ninguna": ["716186003", "No known allergy"]
+  },
+  "formasUsoLocal": [
+    ["740596000", "Cutaneous dose form"],
+    ["385276004", "Ocular dose form"],
+    ["385277008", "Otic dose form"],
+    ["385290001", "Nasal dose form"],
+    ["385292009", "Vaginal dose form"],
+    ["385273007", "Dental dose form"]
+  ],
+  "casosAdicionales": {
+    "alergiaHallazgo": ["91936005", "Allergy to penicillin"],
+    "amoxicilinaClavulanico": ["1231362003", "Amoxicillin 400 mg and clavulanic acid (as clavulanate potassium) 57 mg oral tablet"],
+    "colirioPenicilina": ["785159004", "Penicillin V potassium 3 mg/mL eye solution"],
+    "amoxicilinaOmeprazolRifabutina": ["830064001", "Amoxicillin and omeprazole and rifabutin only product"],
+    "amlodipina": ["783049000", "Amlodipine (as amlodipine besylate) 5 mg oral tablet"]
+  }
+}

@@ -2,16 +2,16 @@
   "resourceType": "PlanDefinition",
   "id": "interaccion-medicamento",
   "url": "https://example.org/ccg/PlanDefinition/interaccion-medicamento",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "name": "InteraccionRegla",
   "title": "Posible interaccion: revisar la prescripcion",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "publisher": "CCG IHE - prototipo didactico",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Posible interaccion: revisar la prescripcion</p><p>Version 0.2.4. Borrador didactico; datos ficticios.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Posible interaccion: revisar la prescripcion</p><p>Version 0.3.0. Borrador didactico; datos ficticios.</p></div>"
   },
   "meta": {
     "profile": [
@@ -27,7 +27,7 @@
     ]
   },
   "library": [
-    "https://example.org/ccg/Library/AlertasMedicamentos|0.2.4"
+    "https://example.org/ccg/Library/AlertasMedicamentos|0.3.0"
   ],
   "relatedArtifact": [
     {
@@ -49,7 +49,7 @@
           }
         }
       ],
-      "definitionCanonical": "https://example.org/ccg/ActivityDefinition/interaccion-medicamento-actividad|0.2.4"
+      "definitionCanonical": "https://example.org/ccg/ActivityDefinition/interaccion-medicamento-actividad|0.3.0"
     }
   ]
 }

@@ -5,8 +5,10 @@ QRPH-63 y QRPH-64 mediante un ejemplo pequeño y trazable.
 
 ## Estado actual
 
-Laboratorio con HAPI FHIR R4, motor CQL, interfaz de `$apply` y registro NPM local.
-Las reglas de alergia, dosis e interacciones se generan desde el Excel.
+Laboratorio con HAPI FHIR R4, motor CQL, interfaz de `$apply`, servicio de
+terminologia SNOMED CT y registro NPM local.
+Las reglas de alergia, dosis e interacciones se generan desde el Excel y evaluan
+los medicamentos y alergias sobre toda la jerarquia de SNOMED CT.
 Los artefactos siguen en estado draft y no se declara conformidad completa IHE CCG.
 Los datos son ficticios y exclusivamente didacticos.
 
@@ -23,6 +25,7 @@ Ver [instrucciones de ejecucion y limites](docs/02-ejecucion.md).
 | `docs/` | Modelo, decisiones y pasos de implementación |
 | `infra/` | Docker Compose: HAPI, motor y Verdaccio |
 | `motor/` | Adaptacion de apply y comprobacion del contexto |
+| `terminologia/` | Fachada de terminologia: expande ValueSets ECL en SnowstormX para el CQL |
 | `paquetes/` | Paquete FHIR distribuible por NPM |
 | `reportes/` | Evidencia de las ejecuciones y validaciones |
 | `scripts/` | Comprobaciones locales de los archivos |
@@ -47,10 +50,13 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
    tres advertencias con terminologia remota deshabilitada.
 3. HAPI FHIR Docker y consulta de capacidades: implementados.
 4. Flujo didactico de QRPH-64 con motor HAPI: implementado; conformidad completa pendiente.
-5. Paquete 0.2.4 publicado, encontrado e instalado desde el registro NPM local;
+5. Paquete 0.3.0 publicado, encontrado e instalado desde el registro NPM local;
    archivos recuperados verificados por SHA-256.
 6. Dosis e interacciones: incorporadas, incluyendo limites e interaccion inversa.
+7. SNOMED CT: medicamentos y alergias codificados en SNOMED CT; las reglas usan
+   ValueSets ECL resueltos en tiempo de ejecucion por `terminologyEndpoint`
+   ([diseno](docs/03-mapeo-snomed.md)).
 
-Pruebas: 29 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
-Excel; ocho pruebas de contrato de entrada aprobadas. Ver
+Pruebas: 40 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
+Excel; once pruebas de contrato de entrada aprobadas. Ver
 [resumen de evidencia](reportes/resumen.json).

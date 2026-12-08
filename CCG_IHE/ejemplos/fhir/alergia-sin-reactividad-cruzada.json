@@ -1,0 +1,151 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/alergia-sin-reactividad-cruzada"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/alergia-sin-reactividad-cruzada"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/alergia-sin-reactividad-cruzada",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "alergia-sin-reactividad-cruzada",
+              "name": [
+                {
+                  "text": "Paciente sintetico alergia-sin-reactividad-cruzada"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/alergia-sin-reactividad-cruzada",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "alergia-sin-reactividad-cruzada",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/alergia-sin-reactividad-cruzada"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/alergia-sin-reactividad-cruzada",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "alergia-sin-reactividad-cruzada",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "372687004",
+                    "display": "Amoxicillin"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/alergia-sin-reactividad-cruzada"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/alergia-sin-reactividad-cruzada",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "alergia-sin-reactividad-cruzada",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-sin-reactividad-cruzada"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/alergia-sin-reactividad-cruzada",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "alergia-sin-reactividad-cruzada",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "323571002",
+                    "display": "Ampicillin 500 mg oral capsule"
+                  },
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "ampicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-sin-reactividad-cruzada"
+              },
+              "encounter": {
+                "reference": "Encounter/alergia-sin-reactividad-cruzada"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 2000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/dosis-producto-combinado"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/dosis-producto-combinado"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/dosis-producto-combinado",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "dosis-producto-combinado",
+              "name": [
+                {
+                  "text": "Paciente sintetico dosis-producto-combinado"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/dosis-producto-combinado",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "dosis-producto-combinado",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/dosis-producto-combinado"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/dosis-producto-combinado",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "dosis-producto-combinado",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "confirmed"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "372665008",
+                    "display": "Non-steroidal anti-inflammatory agent"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/dosis-producto-combinado"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/dosis-producto-combinado",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "dosis-producto-combinado",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-producto-combinado"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/dosis-producto-combinado",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "dosis-producto-combinado",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1231362003",
+                    "display": "Amoxicillin 400 mg and clavulanic acid (as clavulanate potassium) 57 mg oral tablet"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/dosis-producto-combinado"
+              },
+              "encounter": {
+                "reference": "Encounter/dosis-producto-combinado"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 5000,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

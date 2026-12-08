@@ -1,6 +1,6 @@
 {
   "regla": "alergia-medicamento",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "formato": "contrato-local-no-fhir",
   "casos": [
     {

@@ -2,12 +2,12 @@
   "resourceType": "PlanDefinition",
   "id": "alertas-medicamentos",
   "url": "https://example.org/ccg/PlanDefinition/alertas-medicamentos",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "name": "AlertasMedicamentos",
   "title": "Alertas didacticas de medicamentos",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "publisher": "CCG IHE - prototipo didactico",
   "meta": {
     "profile": [
@@ -16,7 +16,7 @@
   },
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Alertas didacticas de medicamentos</p><p>Version 0.2.4. Borrador didactico; datos ficticios.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Alertas didacticas de medicamentos</p><p>Version 0.3.0. Borrador didactico; datos ficticios.</p></div>"
   },
   "type": {
     "coding": [
@@ -29,15 +29,15 @@
   "action": [
     {
       "id": "alergia-medicamento",
-      "definitionCanonical": "https://example.org/ccg/PlanDefinition/alergia-medicamento|0.2.4"
+      "definitionCanonical": "https://example.org/ccg/PlanDefinition/alergia-medicamento|0.3.0"
     },
     {
       "id": "dosis-medicamento",
-      "definitionCanonical": "https://example.org/ccg/PlanDefinition/dosis-medicamento|0.2.4"
+      "definitionCanonical": "https://example.org/ccg/PlanDefinition/dosis-medicamento|0.3.0"
     },
     {
       "id": "interaccion-medicamento",
-      "definitionCanonical": "https://example.org/ccg/PlanDefinition/interaccion-medicamento|0.2.4"
+      "definitionCanonical": "https://example.org/ccg/PlanDefinition/interaccion-medicamento|0.3.0"
     }
   ]
 }

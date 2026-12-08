@@ -2,6 +2,8 @@
 
 Este documento registra el diseno inicial del paso 1. Para el estado implementado,
 las reglas CQL y los servicios Docker, consultar [el manual de ejecucion](02-ejecucion.md).
+Desde la version 0.3.0 las categorias se reemplazan por subsuncion en SNOMED CT y
+los datos ausentes no generan `datos-insuficientes`: ver [el paso 3](03-mapeo-snomed.md).
 
 ## Objetivo
 

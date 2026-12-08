@@ -66,8 +66,9 @@
               "code": {
                 "coding": [
                   {
-                    "system": "https://example.org/ccg/CodeSystem/categorias-alergia",
-                    "code": "aines"
+                    "system": "http://snomed.info/sct",
+                    "code": "372665008",
+                    "display": "Non-steroidal anti-inflammatory agent"
                   }
                 ]
               },
@@ -111,6 +112,11 @@
               "medicationCodeableConcept": {
                 "coding": [
                   {
+                    "system": "http://snomed.info/sct",
+                    "code": "370192006",
+                    "display": "Ibuprofen 100 mg oral tablet"
+                  },
+                  {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "ibuprofeno"
                   }
@@ -147,6 +153,11 @@
               "intent": "order",
               "medicationCodeableConcept": {
                 "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "375383004",
+                    "display": "Warfarin sodium 6 mg oral tablet"
+                  },
                   {
                     "system": "https://example.org/ccg/CodeSystem/medicamentos",
                     "code": "warfarina"

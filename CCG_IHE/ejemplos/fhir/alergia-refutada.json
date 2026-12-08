@@ -1,0 +1,151 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "subject",
+      "valueString": "Patient/alergia-refutada"
+    },
+    {
+      "name": "encounter",
+      "valueString": "Encounter/alergia-refutada"
+    },
+    {
+      "name": "data",
+      "resource": {
+        "resourceType": "Bundle",
+        "type": "collection",
+        "entry": [
+          {
+            "fullUrl": "http://localhost:8080/fhir/Patient/alergia-refutada",
+            "resource": {
+              "resourceType": "Patient",
+              "id": "alergia-refutada",
+              "name": [
+                {
+                  "text": "Paciente sintetico alergia-refutada"
+                }
+              ]
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Encounter/alergia-refutada",
+            "resource": {
+              "resourceType": "Encounter",
+              "id": "alergia-refutada",
+              "status": "in-progress",
+              "class": {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+                "code": "AMB"
+              },
+              "subject": {
+                "reference": "Patient/alergia-refutada"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/AllergyIntolerance/alergia-refutada",
+            "resource": {
+              "resourceType": "AllergyIntolerance",
+              "id": "alergia-refutada",
+              "clinicalStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+                    "code": "active"
+                  }
+                ]
+              },
+              "verificationStatus": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+                    "code": "refuted"
+                  }
+                ]
+              },
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "764146007",
+                    "display": "Penicillin"
+                  }
+                ]
+              },
+              "patient": {
+                "reference": "Patient/alergia-refutada"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/Observation/alergia-refutada",
+            "resource": {
+              "resourceType": "Observation",
+              "id": "alergia-refutada",
+              "status": "final",
+              "code": {
+                "coding": [
+                  {
+                    "system": "http://loinc.org",
+                    "code": "29463-7"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-refutada"
+              },
+              "valueQuantity": {
+                "value": 70,
+                "unit": "kg",
+                "system": "http://unitsofmeasure.org",
+                "code": "kg"
+              }
+            }
+          },
+          {
+            "fullUrl": "http://localhost:8080/fhir/MedicationRequest/alergia-refutada",
+            "resource": {
+              "resourceType": "MedicationRequest",
+              "id": "alergia-refutada",
+              "status": "draft",
+              "intent": "proposal",
+              "medicationCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "1148481002",
+                    "display": "Amoxicillin 200 mg oral tablet"
+                  },
+                  {
+                    "system": "https://example.org/ccg/CodeSystem/medicamentos",
+                    "code": "amoxicilina"
+                  }
+                ]
+              },
+              "subject": {
+                "reference": "Patient/alergia-refutada"
+              },
+              "encounter": {
+                "reference": "Encounter/alergia-refutada"
+              },
+              "dosageInstruction": [
+                {
+                  "doseAndRate": [
+                    {
+                      "doseQuantity": {
+                        "value": 1500,
+                        "unit": "mg",
+                        "system": "http://unitsofmeasure.org",
+                        "code": "mg"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

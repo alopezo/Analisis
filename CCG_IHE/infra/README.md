@@ -4,7 +4,7 @@ Ejecutar `docker compose -f infra/compose.yaml up -d` desde la raiz.
 HAPI FHIR R4 en localhost:8080, adaptador del motor en localhost:8090, fachada de
 terminologia en localhost:8099 y registro Verdaccio en localhost:4873. Las imagenes
 estan fijadas por digest. La fachada consulta SnowstormX (`TX_BASE`) y requiere
-acceso a Internet.
+acceso a Internet; busca los ValueSets intensionales en HAPI (`CONTENT_BASE`).
 
 Componentes previstos:
 

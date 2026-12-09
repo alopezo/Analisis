@@ -23,6 +23,7 @@ services:
     environment:
       TX_BASE: ${TX_BASE:-https://implementation-demo.snomedtools.org/fhir}
       SNOMED_VERSION: ${SNOMED_VERSION:-http://snomed.info/sct/900000000000207008/version/20260701}
+      CONTENT_BASE: http://hapi:8080/fhir
       HOST: 0.0.0.0
     ports:
       - "127.0.0.1:8099:8099"

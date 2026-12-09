@@ -75,7 +75,13 @@ paciente. HAPI los resuelve en el servidor indicado en el parametro
 El servicio `terminologia` responde la busqueda por URL que hace Clinical Reasoning
 y devuelve el ValueSet ya expandido desde SnowstormX (`TX_BASE`), con la version
 fijada en `SNOMED_VERSION` (por defecto, Edicion Internacional 20260701). Requiere
-acceso a Internet. HAPI conserva las expansiones en cache entre peticiones. Si el
+acceso a Internet.
+
+Tambien resuelve ValueSets intensionales con URL propia: los busca en el servidor de
+contenido (`CONTENT_BASE`, en el compose el propio HAPI), traduce su `compose` a ECL y los
+expande igual. Soporta includes de SNOMED CT con lista de conceptos o filtros `constraint`,
+`concept is-a`, `concept descendent-of` y `concept in` (refset), y excludes. La guia
+[`diabetes-jm`](../guias/diabetes-jm/README.md) usa las dos formas. HAPI conserva las expansiones en cache entre peticiones. Si el
 servidor de terminologia no responde, el motor devuelve 502: nunca "sin alerta".
 Ver [el diseno](03-mapeo-snomed.md).
 

@@ -79,7 +79,8 @@ async function buscarEnContenido(canonical) {
   const [url, version] = canonical.split('|');
   const query = new URLSearchParams({url});
   if (version) query.set('version', version);
-  const r = await fetch(`${contenido}/ValueSet?${query}`, {headers: {Accept: 'application/fhir+json'}, signal: AbortSignal.timeout(30000)});
+  // no-cache: HAPI reutiliza resultados de busqueda identicos (~60 s) y no veria un ValueSet recien cargado.
+  const r = await fetch(`${contenido}/ValueSet?${query}`, {headers: {Accept: 'application/fhir+json', 'Cache-Control': 'no-cache'}, signal: AbortSignal.timeout(30000)});
   if (!r.ok) throw Error(`El servidor de contenido respondio ${r.status} buscando ${canonical}`);
   const encontrados = ((await r.json()).entry || []).map(e => e.resource);
   if (!encontrados.length) return null;

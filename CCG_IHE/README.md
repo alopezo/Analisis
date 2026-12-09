@@ -58,8 +58,8 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
    ([diseno](docs/03-mapeo-snomed.md)).
 8. Contenido externo: la regla de diabetes DM-2024-OGTT-01 de IHTSDO corre sin cambios
    ([guia](guias/diabetes-jm/README.md)).
-9. CDS Hooks con el modulo oficial de HAPI: explorado, no utilizable todavia
-   ([hallazgos](docs/05-cds-hooks.md)).
+9. CDS Hooks: modulo oficial de HAPI mas una extension que corrige el arranque en 9.0.0, usa la
+   fachada de terminologia y no emite cards ante errores ([analisis](docs/05-cds-hooks.md)).
 
 Pruebas: 40 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
 Excel; once pruebas de contrato de entrada aprobadas. Ver la

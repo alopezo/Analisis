@@ -5,6 +5,7 @@
 | URL local | Funcion |
 | --- | --- |
 | `http://localhost:8080/fhir` | HAPI FHIR R4 y Clinical Reasoning habilitado |
+| `http://localhost:8080/cds-services` | CDS Hooks de HAPI con la extension del laboratorio |
 | `http://localhost:8090/fhir` | Interfaz didactica de Apply Guideline |
 | `http://localhost:8099/fhir` | Fachada de terminologia SNOMED CT para el CQL |
 | `http://localhost:4873` | Registro NPM Verdaccio aislado |
@@ -38,6 +39,7 @@ La regeneracion desde Excel requiere Python y `openpyxl`.
 Desde la raiz en PowerShell:
 
 ```powershell
+node scripts/compilar-extension-cds.mjs   # una vez, y al cambiar la imagen HAPI
 docker compose -f infra/compose.yaml up -d
 # Esperar a que http://localhost:8080/fhir/metadata responda.
 node --test scripts/contexto.test.mjs
@@ -84,6 +86,16 @@ expande igual. Soporta includes de SNOMED CT con lista de conceptos o filtros `c
 [`diabetes-jm`](../guias/diabetes-jm/README.md) usa las dos formas. HAPI conserva las expansiones en cache entre peticiones. Si el
 servidor de terminologia no responde, el motor devuelve 502: nunca "sin alerta".
 Ver [el diseno](03-mapeo-snomed.md).
+
+## CDS Hooks
+
+HAPI publica en `/cds-services` cada PlanDefinition con trigger `named-event` (hoy, la regla de
+[`diabetes-jm`](../guias/diabetes-jm/README.md)). El modulo de serie de HAPI 9.0.0 no arranca, no
+usa la fachada de terminologia y emite cards aunque la condicion falle. La extension
+[`extensiones/cds-hooks`](../extensiones/cds-hooks/README.md) corrige los tres puntos; hay que
+compilarla antes de levantar HAPI (`node scripts/compilar-extension-cds.mjs`), porque sin ella HAPI
+no arranca. `node scripts/probar-cds-hooks.mjs` corre 7 escenarios por el hook `patient-view`. Ver
+[el analisis](05-cds-hooks.md).
 
 ## Repetir una peticion manualmente
 

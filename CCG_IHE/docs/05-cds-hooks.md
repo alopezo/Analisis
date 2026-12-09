@@ -1,57 +1,61 @@
-# Paso 5: CDS Hooks con el modulo oficial de HAPI (exploracion)
+# Paso 5: CDS Hooks con el modulo oficial de HAPI
 
-Objetivo: ejecutar las reglas CQL por CDS Hooks usando el modulo de CDS Hooks que trae HAPI
-(`hapi-fhir-server-cds-hooks` mas el servicio CDS de Clinical Reasoning), sin escribir un
-servicio propio. Se probo con la regla [`diabetes-jm`](../guias/diabetes-jm/README.md).
+Objetivo: ejecutar las reglas CQL por CDS Hooks con el modulo que trae HAPI
+(`hapi-fhir-server-cds-hooks` mas el servicio CDS de Clinical Reasoning), sin escribir un servicio
+propio. Se probo con la regla [`diabetes-jm`](../guias/diabetes-jm/README.md).
 
 ## Resumen
 
-| Pregunta | Resultado |
+El modulo de serie no sirve para estas reglas, por tres problemas. Una extension chica, cargada por
+el mecanismo de extension oficial de la imagen, los corrige sin recompilar HAPI ni cambiar la imagen:
+
+| Problema del modulo de serie | Con la extension |
 |---|---|
-| ¿La imagen HAPI 9.0.0 del laboratorio trae el modulo? | Si, apagado (`hapi.fhir.cdshooks.enabled: false`) |
-| ¿Arranca al activarlo en 9.0.0? | **No**: HAPI no inicia (bug de Spring/Jackson 3, ver abajo) |
-| ¿Funciona en la imagen oficial anterior, 8.12.0? | Si: discovery y llamada al hook responden |
-| ¿Publica las PlanDefinition como servicios? | Si, automaticamente, con el trigger `named-event` como hook |
-| ¿Resuelve ECL de SNOMED CT? | **No**: el servicio CDS no pasa `terminologyEndpoint` al `$apply` |
-| ¿Que pasa si una condicion CQL falla? | **Emite la card igual** (falla abierta) |
+| HAPI 9.0.0 no arranca con CDS Hooks activado (bug de Spring/Jackson 3) | Arranca |
+| El `$apply` del servicio CDS no recibe `terminologyEndpoint`: las ECL de SNOMED CT fallan | Usa la fachada de terminologia |
+| Si una condicion CQL falla, emite la card igual (falla abierta) | Responde error, sin cards |
 
-Conclusion: por ahora el modulo oficial no sirve para estas reglas. Las reglas que dependen
-de SNOMED CT tienen que seguir ejecutandose con `$apply` mas `terminologyEndpoint` (el motor
-del laboratorio), o con un servicio CDS Hooks propio que haga esa llamada.
+Resultado en el HAPI 9.0.0 del laboratorio: 7/7 escenarios por CDS Hooks
+(`node scripts/probar-cds-hooks.mjs`), y con la fachada caida el hook responde 500 sin cards. Las
+pruebas de `$apply` siguen igual (40/40 por HAPI y por el motor, 9/9 de diabetes).
 
-## 1. HAPI 9.0.0 no arranca con CDS Hooks
+## La extension
 
-Se activa con `HAPI_FHIR_CDSHOOKS_ENABLED=true`. Con la imagen
-`hapiproject/hapi@sha256:08afec00...` (9.0.0, la del compose) el contexto Spring falla:
+Codigo en [`extensiones/cds-hooks`](../extensiones/cds-hooks/README.md), dos clases Java:
 
-```
-No qualifying bean of type 'tools.jackson.databind.json.JsonMapper' available ...
-@Qualifier("cdsHooksObjectMapperFactory")
-```
+- `CdsHooksExtensionConfig`:
+  - redeclara el bean `cdsHooksObjectMapperFactory` con tipo `JsonMapper`;
+  - registra `TerminologyCdsCrService` como servicio CDS de R4 en el `ICdsCrServiceRegistry` de
+    Clinical Reasoning.
+- `TerminologyCdsCrService` extiende `CdsCrService`:
+  - `encodeParams` agrega `terminologyEndpoint` (variable `CCG_TERMINOLOGY_ENDPOINT`);
+  - `encodeResponse` busca OperationOutcome con errores en el resultado del `$apply` (Parameters,
+    Bundle y recursos contenidos) y, si hay, lanza una excepcion en vez de devolver cards.
 
-`CdsHooksConfig` declara el bean `cdsHooksObjectMapperFactory` con tipo
-`tools.jackson.databind.ObjectMapper`, pero `cdsServiceRegistry` y `cdsConfigService` piden
-`JsonMapper` (subclase). Spring resuelve por el tipo declarado y no encuentra candidato. Es un
-resto de la migracion a Jackson 3. No hay imagen oficial posterior (`latest` = 9.0.0). Corregirlo
-requiere recompilar HAPI o agregar un bean, es decir, modificar el servidor.
+Como se carga: la imagen arranca con `PropertiesLauncher` y
+`-Dloader.path=...,/app/extra-classes`, y el starter hace
+`@ComponentScan("${hapi.fhir.custom-bean-packages:}")`. El compose monta
+`extensiones/cds-hooks/classes` en `/app/extra-classes` y define:
 
-Ademas, la base H2 de esta imagen no queda en el volumen `hapi-data`: al reiniciar HAPI se
-pierden las guias cargadas. `probar-hapi.mjs` y `probar-diabetes.mjs` las vuelven a cargar.
-
-## 2. Prueba en HAPI 8.12.0
-
-Se levanto aparte, sin tocar el laboratorio:
-
-```bash
-docker run -d --name hapi-cds-test --network ccg-ihe_default -p 127.0.0.1:8081:8080 \
-  -e HAPI_FHIR_FHIR_VERSION=R4 -e HAPI_FHIR_CR_ENABLED=true \
-  -e HAPI_FHIR_CQL_USE_EMBEDDED_LIBRARIES=true -e HAPI_FHIR_CDSHOOKS_ENABLED=true \
-  hapiproject/hapi@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
-FHIR_BASE=http://localhost:8081/fhir node scripts/probar-diabetes.mjs   # carga la guia
-CDS_BASE=http://localhost:8081 node scripts/probar-cds-hooks.mjs
+```yaml
+HAPI_FHIR_CDSHOOKS_ENABLED: "true"
+HAPI_FHIR_CUSTOM_BEAN_PACKAGES: org.example.ccg.cdshooks
+CCG_TERMINOLOGY_ENDPOINT: http://terminologia:8099/fhir
 ```
 
-Al cargar la PlanDefinition, `GET /cds-services` la publica:
+Compilar antes de levantar HAPI: `node scripts/compilar-extension-cds.mjs`. El script saca el WAR
+de la misma imagen HAPI del compose y compila con un JDK 21 en Docker (imagen fijada por digest).
+Sin las clases compiladas, HAPI no arranca, porque CDS Hooks esta activado y el bug de 9.0.0 queda
+sin corregir.
+
+La extension depende de clases internas de HAPI y de Clinical Reasoning (`CdsCrService`, su
+constructor, el nombre del bean, `ICdsCrServiceRegistry`). Al cambiar la imagen HAPI hay que
+recompilarla y volver a correr `probar-cds-hooks.mjs`.
+
+## Uso
+
+`GET http://localhost:8080/cds-services` publica cada PlanDefinition que tenga una accion con
+trigger `named-event`. El hook es el nombre del evento:
 
 ```json
 {"services": [{"hook": "patient-view", "id": "DM2024OGTT01",
@@ -59,54 +63,63 @@ Al cargar la PlanDefinition, `GET /cds-services` la publica:
   "prefetch": {"item1": "Patient?_id={{context.patientId}}"}}]}
 ```
 
-- El prefetch declarado es solo el Patient: no se derivan los requisitos de datos del CQL.
-  El cliente puede mandar mas recursos en `prefetch` y todos pasan al parametro `data`.
-- `POST /cds-services/DM2024OGTT01` con `hook: patient-view` devuelve cards. La card usa el
-  `title` y la `description` de la accion y los `relatedArtifact` como links; el texto
-  calculado en `dynamicValue` (`payload.contentString`) no aparece.
+`POST http://localhost:8080/cds-services/DM2024OGTT01`:
 
-### Como arma el `$apply`
+```json
+{"hook": "patient-view", "hookInstance": "<uuid>",
+ "context": {"userId": "Practitioner/u1", "patientId": "p1"},
+ "prefetch": {"item1": {"resourceType": "Patient", "id": "p1"},
+              "observations": {"resourceType": "Bundle", "type": "searchset", "entry": ["..."]}}}
+```
 
-`CdsParametersEncoderService` (cqf-fhir-cr-hapi) traduce el pedido CDS Hooks a parametros de
-`$apply`: `subject` (patientId), `practitioner` (userId), `encounter` (encounterId),
-`parameters` (contexto, incluidas `draftOrders`) y `data` (recursos del prefetch). No hay forma
-de pasar `terminologyEndpoint`, asi que los ValueSets se buscan en la base del propio HAPI y la
-fachada de terminologia no participa.
+El servicio CDS de Clinical Reasoning traduce el pedido a `$apply`: `subject` (patientId),
+`practitioner` (userId), `encounter` (encounterId), `parameters` (contexto, incluidas
+`draftOrders`) y `data` (todos los recursos del prefetch), y ahora tambien `terminologyEndpoint`.
 
-### Falla abierta
+## Escenarios (`scripts/probar-cds-hooks.mjs`)
 
-Sin terminologia, la condicion `DM-2024-OGTT-01 Applies` falla con
-`ValueSet ... requires $expand to support correctly, and $expand is not available`. Por
-`$apply`, ese error vuelve como OperationOutcome y no hay recomendacion. Por CDS Hooks la card
-**se emite igual**:
+| Escenario | Esperado | De serie (8.12.0) | Con la extension (9.0.0) |
+|---|---|---|---|
+| Sin datos | sin card | sin card | sin card |
+| Dos OGTT en dias distintos | card | card | card |
+| Dos OGTT el mismo dia | sin card | sin card | sin card |
+| Un OGTT + fiebre (no es sintoma) | sin card | **card** | sin card |
+| Un OGTT + poliuria (ValueSet intensional) | card | card (por la falla) | card |
+| Un OGTT + cetoacidosis diabetica (ECL implicita) | card | card (por la falla) | card |
+| Dos OGTT + diabetes tipo 2 ya registrada | sin card | **card** | sin card |
+| Terminologia caida | error | (card) | 500, sin cards |
 
-| Escenario | Esperado | CDS Hooks 8.12 |
-|---|---|---|
-| Sin datos | sin card | sin card |
-| Dos OGTT en dias distintos | card | card |
-| Dos OGTT el mismo dia | sin card | sin card |
-| Un OGTT + fiebre (no es sintoma) | sin card | **card** |
-| Un OGTT + poliuria | card | card (por la falla, no por la regla) |
-| Un OGTT + cetoacidosis diabetica | card | card (por la falla, no por la regla) |
-| Dos OGTT + diabetes tipo 2 ya registrada | sin card | **card** (no suprime) |
+## Hallazgos
 
-Los casos sin Condition no evaluan ValueSets y dan el resultado correcto.
+1. **Bug de arranque en 9.0.0.** Con `HAPI_FHIR_CDSHOOKS_ENABLED=true` el contexto Spring falla:
+   `No qualifying bean of type 'tools.jackson.databind.json.JsonMapper' available`.
+   `CdsHooksConfig` declara `cdsHooksObjectMapperFactory` como `ObjectMapper`, pero
+   `cdsServiceRegistry` y `cdsConfigService` lo inyectan como `JsonMapper`. Sigue igual en master
+   de hapi-fhir. No hay imagen oficial posterior a 9.0.0.
+2. **Sin endpoint de terminologia.** `CdsParametersEncoderService` (cqf-fhir-cr-hapi) no tiene forma
+   de pasar `terminologyEndpoint`: los ValueSets se buscan en la base del propio HAPI. Sigue igual en
+   master de clinical-reasoning. Guardar en HAPI los ValueSets ya expandidos no alcanza: HAPI indexa
+   `ValueSet.url` hasta 200 caracteres (`HAPI-1768`) y no sirve para ValueSets dinamicos.
+3. **Falla abierta.** Cuando la condicion falla, el `RequestGroup` conserva la accion (sin recurso)
+   y un OperationOutcome; `CdsResponseEncoderService` convierte cada accion en card sin mirar el
+   error.
+4. **Texto de la card.** La card usa `title` y `description` de la accion y los `relatedArtifact`
+   como links; el texto calculado en `dynamicValue` (`payload.contentString`) no aparece.
+5. **Prefetch.** El discovery declara solo el Patient: no deriva los requisitos de datos del CQL.
+   Todos los recursos que el cliente mande en `prefetch` pasan a `data`.
+6. **Registro de servicios.** Un listener de cambios registra las PlanDefinition. Si se cargan
+   mientras HAPI termina de arrancar, puede no verlas; alcanza con actualizarlas.
+   `probar-cds-hooks.mjs` lo hace si el servicio no aparece.
+7. **Base H2 no persistente.** En esta imagen la base no queda en el volumen `hapi-data`: al
+   reiniciar HAPI se pierden las guias. `probar-hapi.mjs` y `probar-diabetes.mjs` las recargan.
+8. **Las PlanDefinition de `alertas-medicamentos` no tienen trigger**, asi que no se publican como
+   servicios. Para usarlas por CDS Hooks habria que agregarles un trigger (por ejemplo
+   `order-select`) y mandar la prescripcion propuesta en `draftOrders`.
 
-### Intento: precargar las expansiones en HAPI
+## Para reportar a los proyectos
 
-Se probo guardar en HAPI los ValueSets ya expandidos (pedidos a la fachada), para que el
-servicio CDS los encuentre localmente. Funciona para el ValueSet intensional y para
-`ecl/<< 44054006`, pero HAPI rechaza el de la crisis hiperglucemica:
-`HAPI-1768: URL exceeds maximum length (200): 401`. HAPI indexa `ValueSet.url` con un maximo de
-200 caracteres, y las URL `ecl/` largas no se pueden guardar. Aunque se pudieran, no sirve para
-ValueSets dinamicos como el del alergeno en `alertas-medicamentos`, que dependen del paciente.
+- hapi-fhir: declarar `cdsHooksObjectMapperFactory` como `JsonMapper`.
+- clinical-reasoning: `terminologyEndpoint` configurable en el servicio CDS, y no emitir cards si el
+  resultado del `$apply` trae errores.
 
-## Opciones
-
-1. **Servicio CDS Hooks propio delante del motor**: recibe el hook, arma `$apply` con
-   `terminologyEndpoint` (como ya hace el motor), revisa los OperationOutcome y traduce el
-   resultado a cards. Mantiene la semantica de "si falla, 502" y no toca HAPI.
-2. **Usar el servicio IHTSDO/snomed-fhir-cds-service**, que ya es un servicio CDS Hooks con el
-   mismo motor de Clinical Reasoning embebido y ejecuta esta misma regla.
-3. **Esperar o contribuir arreglos a HAPI**: el bean de Jackson 3, un `terminologyEndpoint`
-   configurable para el servicio CDS y no emitir cards cuando la condicion falla.
+Si se aceptan, la extension se reduce o desaparece.

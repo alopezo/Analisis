@@ -37,8 +37,15 @@ services:
       HAPI_FHIR_FHIR_VERSION: R4
       HAPI_FHIR_CR_ENABLED: "true"
       HAPI_FHIR_CQL_USE_EMBEDDED_LIBRARIES: "true"
+      # CDS Hooks con la extension del laboratorio (extensiones/cds-hooks): corrige el arranque de 9.0.0,
+      # pasa terminologyEndpoint al $apply y no emite cards si la evaluacion falla.
+      # Compilar antes: node scripts/compilar-extension-cds.mjs
+      HAPI_FHIR_CDSHOOKS_ENABLED: "true"
+      HAPI_FHIR_CUSTOM_BEAN_PACKAGES: org.example.ccg.cdshooks
+      CCG_TERMINOLOGY_ENDPOINT: http://terminologia:8099/fhir
     volumes:
       - hapi-data:/app/target
+      - ../extensiones/cds-hooks/classes:/app/extra-classes:ro
   registry:
     image: verdaccio/verdaccio@sha256:12aa308710fae79576f9901bdcf5caf06dcb2abee52f6d6a25c2ee98fff32614
     ports:

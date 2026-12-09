@@ -15,3 +15,6 @@ reportes/*
 __pycache__/
 *.pyc
 ~$*
+
+# Clases compiladas de la extension de CDS Hooks (scripts/compilar-extension-cds.mjs).
+extensiones/cds-hooks/classes/

@@ -1,6 +1,8 @@
 # Servicios del laboratorio
 
-Ejecutar `docker compose -f infra/compose.yaml up -d` desde la raiz.
+Compilar primero la extension de CDS Hooks (`node scripts/compilar-extension-cds.mjs`): sin ella
+HAPI 9.0.0 no arranca con CDS Hooks activado. Despues, ejecutar
+`docker compose -f infra/compose.yaml up -d` desde la raiz.
 HAPI FHIR R4 en localhost:8080, adaptador del motor en localhost:8090, fachada de
 terminologia en localhost:8099 y registro Verdaccio en localhost:4873. Las imagenes
 estan fijadas por digest. La fachada consulta SnowstormX (`TX_BASE`) y requiere

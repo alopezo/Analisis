@@ -1,10 +1,23 @@
-// Prueba la regla DM-2024-OGTT-01 por CDS Hooks (modulo oficial de HAPI): POST /cds-services/DM2024OGTT01
-// con el hook patient-view y los datos del paciente en el prefetch. Uso:
-//   CDS_BASE=http://localhost:8081 node scripts/probar-cds-hooks.mjs
-// Requiere la guia diabetes-jm cargada en ese HAPI (FHIR_BASE=<base>/fhir node scripts/probar-diabetes.mjs).
-// Con HAPI 8.12.0 fallan los casos de control: el servicio CDS no usa terminologyEndpoint y emite la card
-// cuando la condicion CQL falla. Ver docs/05-cds-hooks.md.
-const base = process.env.CDS_BASE || 'http://localhost:8081';
+// Prueba la regla DM-2024-OGTT-01 por CDS Hooks (modulo de HAPI con la extension extensiones/cds-hooks):
+// POST /cds-services/DM2024OGTT01 con el hook patient-view y los datos del paciente en el prefetch. Uso:
+//   node scripts/probar-cds-hooks.mjs            (HAPI del laboratorio, localhost:8080)
+//   CDS_BASE=http://localhost:8081 node ...      (otro HAPI)
+// Requiere la guia diabetes-jm cargada (node scripts/probar-diabetes.mjs). Sin la extension (HAPI 8.12.0
+// de serie) fallan los casos de control: no hay terminologyEndpoint y la card sale aunque la condicion
+// falle. Ver docs/05-cds-hooks.md.
+const base = process.env.CDS_BASE || 'http://localhost:8080';
+const servicio = 'DM2024OGTT01';
+const publicado = async () => ((await (await fetch(`${base}/cds-services`)).json()).services || []).some(s => s.id === servicio);
+// HAPI registra las PlanDefinition como servicios con un listener de cambios. Si se cargaron mientras HAPI
+// arrancaba, el listener puede no verlas: se actualiza la PlanDefinition (cambia date) y se espera.
+if (!(await publicado())) {
+  const plan = await (await fetch(`${base}/fhir/PlanDefinition/${servicio}`)).json();
+  if (plan.resourceType !== 'PlanDefinition') throw Error('Cargar antes la guia: node scripts/probar-diabetes.mjs');
+  plan.date = new Date().toISOString();
+  await fetch(`${base}/fhir/PlanDefinition/${servicio}`, {method: 'PUT', headers: {'Content-Type': 'application/fhir+json'}, body: JSON.stringify(plan)});
+  for (let i = 0; i < 30 && !(await publicado()); i++) await new Promise(r => setTimeout(r, 1000));
+  if (!(await publicado())) throw Error(`El servicio ${servicio} no aparece en ${base}/cds-services`);
+}
 const sct = 'http://snomed.info/sct';
 let n = 0;
 const ogtt = (value, day) => ({resourceType: 'Observation', id: 'o' + (++n), status: 'final', subject: {reference: 'Patient/p1'},
@@ -27,7 +40,7 @@ let failures = 0;
 for (const [name, observations, conditions, expected] of scenarios) {
   const body = {hook: 'patient-view', hookInstance: crypto.randomUUID(), context: {userId: 'Practitioner/u1', patientId: 'p1'},
     prefetch: {item1: {resourceType: 'Patient', id: 'p1'}, observations: bundle(observations), conditions: bundle(conditions)}};
-  const r = await fetch(`${base}/cds-services/DM2024OGTT01`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+  const r = await fetch(`${base}/cds-services/${servicio}`, {method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(body), signal: AbortSignal.timeout(120000)});
   const text = await r.text();
   let data; try { data = JSON.parse(text); } catch { data = {text}; }

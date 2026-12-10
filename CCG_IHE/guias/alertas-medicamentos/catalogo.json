@@ -1,6 +1,6 @@
 {
   "id": "alertas-medicamentos",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "uso": "didactico",
   "fuente": "datos/cdss_farmacia_excel.xlsx",
   "medicamentos": [
@@ -120,7 +120,7 @@
   "reglas": [
     {
       "id": "alergia-medicamento",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "estado": "draft",
       "codigoAlerta": "ALERGIA_MEDICAMENTO",
       "expresion": "Alergia",
@@ -129,7 +129,7 @@
     },
     {
       "id": "dosis-medicamento",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "estado": "draft",
       "codigoAlerta": "DOSIS_MEDICAMENTO",
       "expresion": "DosisFueraDeRango",
@@ -138,7 +138,7 @@
     },
     {
       "id": "interaccion-medicamento",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "estado": "draft",
       "codigoAlerta": "INTERACCION_MEDICAMENTO",
       "expresion": "Interaccion",

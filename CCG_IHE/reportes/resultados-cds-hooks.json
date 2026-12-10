@@ -1,0 +1,386 @@
+[
+  {
+    "caso": "alergia-ciprofloxacino.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "alergia-hallazgo.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "alergia-positiva.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "alergia-producto.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "alergia-refutada.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "alergia-sin-reactividad-cruzada.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "alergia-via-local.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "dosis-baja.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "dosis-maxima.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "dosis-minima.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "dosis-positiva.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "dosis-producto-combinado.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-01.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-02.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-03.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-04.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-05.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-06.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-07.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-08.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-09.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-10.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-11.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-12.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-13.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-14.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-15.json",
+    "ok": true,
+    "esperado": [
+      "dosis-medicamento"
+    ],
+    "actual": [
+      "dosis-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-16.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-17.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "excel-18.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-19.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "excel-20.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "fuera-de-la-guia.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "interaccion-inversa.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "interaccion-positiva.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "interaccion-producto-combinado.json",
+    "ok": true,
+    "esperado": [
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "multiples-alertas.json",
+    "ok": true,
+    "esperado": [
+      "alergia-medicamento",
+      "dosis-medicamento",
+      "interaccion-medicamento"
+    ],
+    "actual": [
+      "alergia-medicamento",
+      "dosis-medicamento",
+      "interaccion-medicamento"
+    ],
+    "errores": []
+  },
+  {
+    "caso": "negativo.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "sin-alergias.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  },
+  {
+    "caso": "sin-peso.json",
+    "ok": true,
+    "esperado": [],
+    "actual": [],
+    "errores": []
+  }
+]

@@ -7,7 +7,7 @@ mecanismo de extension oficial de la imagen (`/app/extra-classes` y
 | Clase | Que hace |
 |---|---|
 | `CdsHooksExtensionConfig` | Redeclara el bean `cdsHooksObjectMapperFactory` como `JsonMapper` (HAPI 9.0.0 no arranca sin esto) y registra `TerminologyCdsCrService` para R4 |
-| `TerminologyCdsCrService` | Agrega `terminologyEndpoint` (`CCG_TERMINOLOGY_ENDPOINT`) al `$apply` y no devuelve cards si el resultado trae errores |
+| `TerminologyCdsCrService` | Suma `context.draftOrders` a `data`, agrega `terminologyEndpoint` (`CCG_TERMINOLOGY_ENDPOINT`) al `$apply`, no devuelve cards si el resultado trae errores y solo convierte en cards las acciones cuya condicion dio `true` |
 
 ## Compilar
 
@@ -22,6 +22,8 @@ que el compose monta en `/app/extra-classes`. Recompilar al cambiar la imagen HA
 ## Probar
 
 ```bash
+node scripts/probar-hapi.mjs                    # carga alertas-medicamentos
+node scripts/probar-cds-hooks-medicacion.mjs    # 40 escenarios por order-select
 node scripts/probar-diabetes.mjs
-node scripts/probar-cds-hooks.mjs
+node scripts/probar-cds-hooks.mjs               # 7 escenarios por patient-view
 ```

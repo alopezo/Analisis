@@ -9,6 +9,7 @@ tmp/
 reportes/*
 !reportes/resumen.json
 !reportes/resultados-motor.json
+!reportes/resultados-cds-hooks.json
 !reportes/resultados-registro.json
 !reportes/validacion-fhir.json
 !reportes/pruebas-contexto.tap

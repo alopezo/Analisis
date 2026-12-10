@@ -112,5 +112,14 @@ sin ejecutar reglas:
 
 ## Como ejecutar
 
-Ver [el manual de ejecucion](02-ejecucion.md): `node scripts/probar-hapi.mjs` contra HAPI
-y con `APPLY_BASE=http://localhost:8090/fhir` a traves del motor.
+Los 40 escenarios corren por tres vias, con el mismo resultado esperado:
+
+| Via | Comando | Resultado |
+| --- | --- | --- |
+| `$apply` directo a HAPI | `node scripts/probar-hapi.mjs` | 40/40 |
+| `$apply` a traves del motor | `APPLY_BASE=http://localhost:8090/fhir node scripts/probar-hapi.mjs` | 40/40 |
+| CDS Hooks `order-select` | `node scripts/probar-cds-hooks-medicacion.mjs` | 40/40 |
+
+Por CDS Hooks, la prescripcion propuesta va en `context.draftOrders` y el resto del contexto en
+`prefetch`; se llama a los tres servicios y se juntan las cards (ver
+[CDS Hooks](05-cds-hooks.md)). Detalle en [el manual de ejecucion](02-ejecucion.md).

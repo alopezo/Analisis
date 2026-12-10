@@ -12,7 +12,7 @@ GUIDE = ROOT / 'guias/alertas-medicamentos'
 FHIR = GUIDE / 'fhir'
 BASE = 'https://example.org/ccg'
 CCG = 'https://profiles.ihe.net/QRPH/CCG/StructureDefinition/'
-VERSION = '0.3.0'
+VERSION = '0.3.1'
 SCT = 'http://snomed.info/sct'
 ECL = SCT + '?fhir_vs=ecl/'
 
@@ -29,7 +29,7 @@ def concept(system, value):
 def artifact(kind, id, name, title, profile=None):
     result = dict(resourceType=kind, id=id, url=f'{BASE}/{kind}/{id}', version=VERSION,
                   name=name, title=title, status='draft', experimental=True,
-                  date='2026-12-08', publisher='CCG IHE - prototipo didactico')
+                  date='2026-12-10', publisher='CCG IHE - prototipo didactico')
     if profile:
         result['meta'] = {'profile': [CCG + profile]}
     result['text'] = {'status': 'generated', 'div': '<div xmlns="http://www.w3.org/1999/xhtml"><p>' + html.escape(title) + '</p><p>Version ' + VERSION + '. Borrador didactico; datos ficticios.</p></div>'}
@@ -149,7 +149,9 @@ def build():
         card.update(type=concept('http://terminology.hl7.org/CodeSystem/plan-definition-type', 'eca-rule'),
                     library=[library['url'] + '|' + VERSION],
                     relatedArtifact=[dict(type='documentation', label='Datos didacticos del Excel', url=BASE + '/fuentes/cdss-farmacia')],
-                    action=[dict(id=id + '-alerta', title=message, condition=[dict(kind='applicability', expression=dict(language='text/cql-identifier', expression=expr))],
+                    # Trigger CDS Hooks: HAPI publica la regla como servicio order-select en /cds-services.
+                    action=[dict(id=id + '-alerta', title=message, trigger=[dict(type='named-event', name='order-select')],
+                                 condition=[dict(kind='applicability', expression=dict(language='text/cql-identifier', expression=expr))],
                                  definitionCanonical=ad['url'] + '|' + VERSION)])
         save(FHIR / f'PlanDefinition-{id}.json', card)
         folder['action'].append(dict(id=id, definitionCanonical=card['url'] + '|' + VERSION))

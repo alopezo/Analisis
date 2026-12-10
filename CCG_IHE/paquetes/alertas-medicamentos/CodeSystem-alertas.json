@@ -2,16 +2,16 @@
   "resourceType": "CodeSystem",
   "id": "alertas",
   "url": "https://example.org/ccg/CodeSystem/alertas",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "name": "AlertasLocales",
   "title": "Codigos locales: alertas",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "publisher": "CCG IHE - prototipo didactico",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Codigos locales: alertas</p><p>Version 0.3.0. Borrador didactico; datos ficticios.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Codigos locales: alertas</p><p>Version 0.3.1. Borrador didactico; datos ficticios.</p></div>"
   },
   "content": "complete",
   "caseSensitive": true,

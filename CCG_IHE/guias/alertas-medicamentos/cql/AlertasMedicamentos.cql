@@ -1,4 +1,4 @@
-library AlertasMedicamentos version '0.3.0'
+library AlertasMedicamentos version '0.3.1'
 using FHIR version '4.0.1'
 context Patient
 

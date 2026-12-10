@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "escenarios": {
     "total": 40,
     "aprobados": 40
@@ -17,7 +17,7 @@
     "urlsDeEjemploPermitidas": true
   },
   "registro": {
-    "package": "org.example.ccg.alertas@0.3.0",
+    "package": "org.example.ccg.alertas@0.3.1",
     "registry": "http://localhost:4873",
     "publish": "disponible",
     "search": "ok",

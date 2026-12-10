@@ -2,16 +2,16 @@
   "resourceType": "ActivityDefinition",
   "id": "dosis-medicamento-actividad",
   "url": "https://example.org/ccg/ActivityDefinition/dosis-medicamento-actividad",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "name": "DosisFueraDeRangoActividad",
   "title": "Dosis fuera del rango didactico: revisar la prescripcion",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "publisher": "CCG IHE - prototipo didactico",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Dosis fuera del rango didactico: revisar la prescripcion</p><p>Version 0.3.0. Borrador didactico; datos ficticios.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Dosis fuera del rango didactico: revisar la prescripcion</p><p>Version 0.3.1. Borrador didactico; datos ficticios.</p></div>"
   },
   "meta": {
     "profile": [

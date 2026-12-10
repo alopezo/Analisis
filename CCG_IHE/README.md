@@ -50,7 +50,7 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
    tres advertencias con terminologia remota deshabilitada.
 3. HAPI FHIR Docker y consulta de capacidades: implementados.
 4. Flujo didactico de QRPH-64 con motor HAPI: implementado; conformidad completa pendiente.
-5. Paquete 0.3.0 publicado, encontrado e instalado desde el registro NPM local;
+5. Paquete 0.3.1 publicado, encontrado e instalado desde el registro NPM local;
    archivos recuperados verificados por SHA-256.
 6. Dosis e interacciones: incorporadas, incluyendo limites e interaccion inversa.
 7. SNOMED CT: medicamentos y alergias codificados en SNOMED CT; las reglas usan
@@ -59,7 +59,8 @@ No sustituye un validador FHIR ni un motor de ejecución CCG.
 8. Contenido externo: la regla de diabetes DM-2024-OGTT-01 de IHTSDO corre sin cambios
    ([guia](guias/diabetes-jm/README.md)).
 9. CDS Hooks: modulo oficial de HAPI mas una extension que corrige el arranque en 9.0.0, usa la
-   fachada de terminologia y no emite cards ante errores ([analisis](docs/05-cds-hooks.md)).
+   fachada de terminologia y solo emite cards de reglas aplicables. Las tres reglas de medicacion se
+   publican como servicios `order-select` y pasan los 40 escenarios ([analisis](docs/05-cds-hooks.md)).
 
 Pruebas: 40 escenarios de ejecucion aprobados, incluidos los 20 ejemplos del
 Excel; once pruebas de contrato de entrada aprobadas. Ver la

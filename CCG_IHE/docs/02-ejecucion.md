@@ -89,13 +89,19 @@ Ver [el diseno](03-mapeo-snomed.md).
 
 ## CDS Hooks
 
-HAPI publica en `/cds-services` cada PlanDefinition con trigger `named-event` (hoy, la regla de
-[`diabetes-jm`](../guias/diabetes-jm/README.md)). El modulo de serie de HAPI 9.0.0 no arranca, no
-usa la fachada de terminologia y emite cards aunque la condicion falle. La extension
-[`extensiones/cds-hooks`](../extensiones/cds-hooks/README.md) corrige los tres puntos; hay que
-compilarla antes de levantar HAPI (`node scripts/compilar-extension-cds.mjs`), porque sin ella HAPI
-no arranca. `node scripts/probar-cds-hooks.mjs` corre 7 escenarios por el hook `patient-view`. Ver
-[el analisis](05-cds-hooks.md).
+HAPI publica en `/cds-services` cada PlanDefinition con trigger `named-event`: las tres reglas de
+medicacion (`order-select`) y la de [`diabetes-jm`](../guias/diabetes-jm/README.md)
+(`patient-view`). El modulo de serie de HAPI 9.0.0 no arranca, no usa la fachada de terminologia y
+emite cards de reglas que no aplican o cuya condicion fallo. La extension
+[`extensiones/cds-hooks`](../extensiones/cds-hooks/README.md) corrige esos puntos; hay que compilarla
+antes de levantar HAPI (`node scripts/compilar-extension-cds.mjs`), porque sin ella HAPI no arranca.
+
+```powershell
+node scripts/probar-cds-hooks-medicacion.mjs   # 40 escenarios por order-select
+node scripts/probar-cds-hooks.mjs              # 7 escenarios de diabetes por patient-view
+```
+
+Ver [el analisis](05-cds-hooks.md).
 
 ## Repetir una peticion manualmente
 
@@ -130,7 +136,7 @@ Usa `--ignore-scripts`. El token didactico es solo un marcador que exige el clie
 NPM; no es una credencial de una cuenta ni autoriza un servicio externo.
 Publicacion y busqueda requieren que el registro haya terminado de arrancar.
 
-Ultima version verificada en esta etapa: `org.example.ccg.alertas@0.3.0`.
+Ultima version verificada en esta etapa: `org.example.ccg.alertas@0.3.1`.
 No se asigna una licencia abierta a los datos originales: el paquete del
 prototipo usa `UNLICENSED`. Las dependencias oficiales conservan sus manifiestos.
 
@@ -159,7 +165,7 @@ ActivityDefinition computable CPG. Declarar `meta.profile` solicita validacion;
 no acredita por si solo cumplimiento. El paquete incluye ImplementationGuide,
 pero aun no declara el perfil `ccg-deployment`.
 
-Resultado de esta etapa (version 0.3.0): 10 recursos revisados, cero errores,
+Resultado de esta etapa (version 0.3.1): 10 recursos revisados, cero errores,
 cero fallos fatales y tres advertencias relativas al tipo MIME
 `text/cql-identifier` sin servicio terminologico remoto. Se permitieron
 explicitamente las URLs `example.org`, ya que son identificadores didacticos.
